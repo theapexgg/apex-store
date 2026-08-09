@@ -67,7 +67,330 @@
         <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
         <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous">
-        <style>{{ store.css|raw }}</style>
+        <style>{{ store.css|raw }}</{{ 'style' }}>
+        {# Critical layout — must not depend on truncated theme.css #}
+        <style id="apex-layout-fix">
+            .body--hub,
+            .body:not(.body--checkout):not(:has(.sidebar)) {
+                grid-template-columns: 1fr !important;
+            }
+            .body > .content:only-child {
+                grid-column: 1 / -1 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            /* Gift card: homepage hub slot only — hide on categories / sidebars */
+            .module--giftcard,
+            .giftcard-check,
+            .module:has(input[name="card_number"]) {
+                display: none !important;
+            }
+            .store-hub__giftcard .module--giftcard,
+            .store-hub__giftcard .giftcard-check,
+            .store-hub__giftcard .module:has(input[name="card_number"]) {
+                display: block !important;
+                background: transparent !important;
+                border: 0 !important;
+                box-shadow: none !important;
+                width: fit-content !important;
+                max-width: min(24rem, 100%) !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .store-hub__giftcard .module__heading {
+                display: none !important;
+            }
+            .store-hub__giftcard[hidden] {
+                display: none !important;
+            }
+            /* Category hub: open intro (not a boxed panel) + constrained art */
+            .category-hub__intro {
+                position: relative !important;
+                overflow: hidden !important;
+                padding: clamp(1.5rem, 3vw, 2.25rem) 0 0.25rem !important;
+                background: none !important;
+                border: 0 !important;
+                box-shadow: none !important;
+            }
+            .category-hub__intro::before {
+                content: none !important;
+                display: none !important;
+            }
+            .category-hub__intro--art {
+                padding-right: clamp(5.5rem, 12vw, 7.5rem) !important;
+            }
+            img.category-hub__art,
+            .category-hub__art {
+                position: absolute !important;
+                right: 0 !important;
+                bottom: 0.35rem !important;
+                left: auto !important;
+                top: auto !important;
+                width: 5.5rem !important;
+                max-width: 5.5rem !important;
+                height: 5.5rem !important;
+                max-height: 5.5rem !important;
+                object-fit: contain !important;
+                pointer-events: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            @media only screen and (max-width: 800px) {
+                .category-hub__intro--art {
+                    padding-right: 0 !important;
+                    padding-bottom: 4.75rem !important;
+                }
+                img.category-hub__art,
+                .category-hub__art {
+                    width: 4.5rem !important;
+                    max-width: 4.5rem !important;
+                    height: 4.5rem !important;
+                    max-height: 4.5rem !important;
+                }
+            }
+            /* Sticky footer on short pages (login, empty categories, etc.) */
+            body {
+                min-height: 100vh !important;
+                display: flex !important;
+                flex-direction: column !important;
+            }
+            main {
+                flex: 1 0 auto !important;
+            }
+            footer {
+                margin-top: auto !important;
+            }
+        </{{ 'style' }}>
+        {# Compact cart CTA — keep in template; late theme.css often truncated by Tebex #}
+        <style id="apex-cart-cta">
+            .site-hdr-nav-tools {
+                margin-left: auto;
+                display: flex;
+                align-items: center;
+            }
+            .header__cart {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.45rem;
+                min-width: 0;
+                margin: 0;
+                padding: 0.48rem 0.9rem;
+                border: 1px solid rgba(201, 154, 63, 0.45);
+                border-radius: 0;
+                background: rgba(201, 154, 63, 0.06);
+                color: var(--color-gold-bright, #f4cf78);
+                font-family: var(--font-body, inherit);
+                font-size: 0.72rem;
+                font-weight: 600;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                line-height: 1;
+                clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+                cursor: pointer;
+                transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+            }
+            .header__cart:hover {
+                color: var(--color-title, #fff8e6);
+                border-color: var(--color-gold-deep, #c99a3f);
+                background: rgba(201, 154, 63, 0.14);
+                box-shadow: none;
+            }
+            .header__cart.cursorAura::after,
+            .header__cart .cart__info,
+            .header__cart .cart__player {
+                display: none !important;
+            }
+            .header__cart i {
+                font-size: 0.75rem;
+                margin: 0;
+                color: inherit;
+                opacity: 0.9;
+            }
+            .header__cart-avatar {
+                width: 1.1rem;
+                height: 1.1rem;
+                border-radius: 2px;
+                object-fit: cover;
+                flex: none;
+                image-rendering: pixelated;
+            }
+            .header__cart-label {
+                display: inline-block;
+            }
+            .header__cart-count {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 1.15rem;
+                height: 1.15rem;
+                padding: 0 0.28rem;
+                margin-left: 0.1rem;
+                border: 1px solid rgba(23, 17, 4, 0.2);
+                background: rgba(23, 17, 4, 0.18);
+                color: inherit;
+                font-size: 0.65rem;
+                font-weight: 700;
+                letter-spacing: 0.04em;
+                line-height: 1;
+            }
+            .header__cart--filled {
+                border-color: var(--color-gold-bright, #f4cf78);
+                background: linear-gradient(180deg, var(--color-gold-bright, #f4cf78), var(--color-gold, #c99a3f));
+                color: #171104;
+            }
+            .header__cart--filled:hover {
+                border-color: #f7e2a4;
+                background: linear-gradient(180deg, #f7e2a4, var(--color-gold-bright, #f4cf78));
+                color: #171104;
+                box-shadow: 0 0 22px rgba(244, 207, 120, 0.22);
+            }
+            .header__cart--filled .header__cart-count {
+                border-color: rgba(23, 17, 4, 0.22);
+                background: rgba(23, 17, 4, 0.16);
+                color: #171104;
+            }
+            .header__cart h2,
+            .header__cart p {
+                display: none !important;
+            }
+            @media only screen and (max-width: 800px) {
+                .header__cart {
+                    width: auto;
+                    align-self: flex-start;
+                    margin: 0.35rem 1rem 0.75rem;
+                }
+            }
+        </{{ 'style' }}>
+        {# Logo float + shine must live in the template — late theme.css rules often get truncated by Tebex #}
+        <style id="apex-logo-motion">
+            @keyframes apexLogoFloat {
+                0%, 100% { transform: translate3d(0, 0, 0); }
+                50% { transform: translate3d(0, -8px, 0); }
+            }
+            @keyframes apexLogoShine {
+                0%, 52% { background-position: 120% 0; opacity: 0; }
+                58% { opacity: 1; }
+                78% { background-position: -20% 0; opacity: 1; }
+                84%, 100% { background-position: -20% 0; opacity: 0; }
+            }
+            @keyframes apexLogoHalo {
+                0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(0.96); }
+                50% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.06); }
+            }
+            .header__logo.site-hdr-logo,
+            .site-hdr-logo {
+                animation: apexLogoFloat 3.6s ease-in-out infinite !important;
+                backface-visibility: hidden;
+                transform: translate3d(0, 0, 0);
+            }
+            .header__logo.site-hdr-logo img,
+            .site-hdr-logo img {
+                animation: none !important;
+                transform: none !important;
+            }
+            .site-hdr-logo::before,
+            .header__logo.site-hdr-logo::before {
+                content: "" !important;
+                position: absolute !important;
+                inset: 0 !important;
+                z-index: 3 !important;
+                pointer-events: none !important;
+                background: linear-gradient(
+                    115deg,
+                    transparent 36%,
+                    rgba(255, 255, 255, 0.08) 45%,
+                    rgba(255, 248, 230, 0.35) 50%,
+                    rgba(255, 255, 255, 0.08) 55%,
+                    transparent 64%
+                ) !important;
+                background-size: 220% 100% !important;
+                background-repeat: no-repeat !important;
+                background-position: 120% 0 !important;
+                -webkit-mask-image: var(--logo-mask) !important;
+                mask-image: var(--logo-mask) !important;
+                -webkit-mask-size: contain !important;
+                mask-size: contain !important;
+                -webkit-mask-repeat: no-repeat !important;
+                mask-repeat: no-repeat !important;
+                -webkit-mask-position: center !important;
+                mask-position: center !important;
+                mix-blend-mode: soft-light;
+                animation: apexLogoShine 5.5s ease-in-out infinite !important;
+            }
+            .site-hdr-logo::after,
+            .header__logo.site-hdr-logo::after {
+                content: "" !important;
+                position: absolute !important;
+                left: 50% !important;
+                top: 50% !important;
+                width: 85% !important;
+                height: 85% !important;
+                border-radius: 50% !important;
+                background: radial-gradient(circle, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.18) 45%, transparent 72%) !important;
+                pointer-events: none !important;
+                z-index: 1 !important;
+                animation: apexLogoHalo 5.5s ease-in-out infinite !important;
+            }
+            @media only screen and (max-width: 800px) {
+                .header__logo.site-hdr-logo,
+                .site-hdr-logo {
+                    animation: none !important;
+                    transform: none !important;
+                }
+                .site-hdr-logo::before,
+                .site-hdr-logo::after,
+                .header__logo.site-hdr-logo::before,
+                .header__logo.site-hdr-logo::after {
+                    display: none !important;
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .header__logo.site-hdr-logo,
+                .site-hdr-logo,
+                .site-hdr-logo::before,
+                .site-hdr-logo::after,
+                .header__logo.site-hdr-logo::before,
+                .header__logo.site-hdr-logo::after {
+                    animation: none !important;
+                }
+                .site-hdr-logo::before,
+                .header__logo.site-hdr-logo::before {
+                    display: none !important;
+                }
+            }
+        </{{ 'style' }}>
+        {# Header bg fade — keep in template so Tebex truncation can't drop it #}
+        <style id="apex-header-bg-fade">
+            img.site-hdr-bg {
+                position: absolute !important;
+                left: 50% !important;
+                top: 50% !important;
+                width: min(920px, 88vw) !important;
+                max-width: none !important;
+                height: auto !important;
+                transform: translate(-50%, calc(-50% - 30px)) !important;
+                object-fit: contain !important;
+                object-position: center !important;
+                z-index: 0 !important;
+                pointer-events: none !important;
+                opacity: 0.55 !important;
+                -webkit-mask-image:
+                    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 16%, #000 38%, #000 62%, rgba(0, 0, 0, 0.35) 84%, transparent 100%),
+                    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.45) 18%, #000 36%, #000 68%, rgba(0, 0, 0, 0.4) 86%, transparent 100%) !important;
+                mask-image:
+                    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 16%, #000 38%, #000 62%, rgba(0, 0, 0, 0.35) 84%, transparent 100%),
+                    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.45) 18%, #000 36%, #000 68%, rgba(0, 0, 0, 0.4) 86%, transparent 100%) !important;
+                -webkit-mask-composite: source-in !important;
+                mask-composite: intersect !important;
+                -webkit-mask-size: 100% 100% !important;
+                mask-size: 100% 100% !important;
+                -webkit-mask-repeat: no-repeat !important;
+                mask-repeat: no-repeat !important;
+            }
+            @media only screen and (max-width: 800px) {
+                img.site-hdr-bg { display: none !important; }
+            }
+        </{{ 'style' }}>
         {# After store.css: kill clip-path, keep normal absolute position under the tab #}
         <style id="apex-nav-dropdown-fix">
             .nav > .dropdown {
@@ -108,7 +431,7 @@
                     display: block !important;
                 }
             }
-        </style>
+        </{{ 'style' }}>
     </head>
     
     <body>
@@ -216,18 +539,19 @@
                             <li class="{% if page.active %}active{% endif %}"><a href="/{{ page.slug }}">{{ page.title }}</a></li>
                         {% endfor %}
                         <div class="site-hdr-nav-tools">
-                            <button class="header__cart {% if basket.username %}header__cart--primary{% else %}cursorAura--dim{% endif %} cursorAura" type="button" {% if basket.username %}onclick="manageMenu('open', 'basket')"{% else %}onclick="window.location.pathname = 'login'"{% endif %}>
-                                {% if basket.username %}
-                                    <div class="cart__info">
-                                        <h2><i class="fas fa-shopping-cart"></i>View Cart</h2>
-                                        <p>{% if basket.packages|length > 0 %}{{ basket.packages|length }} item{% if basket.packages|length > 1 %}s{% endif %} - {{ basket.price|money }} {{ basket.currency }}{% else %}No items in cart!{% endif %}</p>
-                                    </div>
-                                    {% if game == "minecraft" %}<div class="cart__player"><img src="https://mc-heads.net/body/{{ basket.uuid }}/left" class="unselectable" alt="" /></div>{% endif %}
+                            <button
+                                class="header__cart{% if basket.username %} header__cart--logged{% if basket.packages|length > 0 %} header__cart--filled{% endif %}{% endif %}"
+                                type="button"
+                                {% if basket.username %}onclick="manageMenu('open', 'basket')"{% else %}onclick="window.location.pathname = 'login'"{% endif %}
+                            >
+                                {% if basket.username and game == "minecraft" %}
+                                    <img class="header__cart-avatar unselectable" src="https://mc-heads.net/avatar/{{ basket.uuid }}/40" width="20" height="20" alt="" />
                                 {% else %}
-                                    <div class="cart__info">
-                                        <h2><i class="fas fa-shopping-cart"></i>Login</h2>
-                                        <p>Start shopping!</p>
-                                    </div>
+                                    <i class="fas fa-shopping-bag" aria-hidden="true"></i>
+                                {% endif %}
+                                <span class="header__cart-label">{% if basket.username %}Cart{% else %}Login{% endif %}</span>
+                                {% if basket.username and basket.packages|length > 0 %}
+                                    <span class="header__cart-count">{{ basket.packages|length }}</span>
                                 {% endif %}
                             </button>
                         </div>

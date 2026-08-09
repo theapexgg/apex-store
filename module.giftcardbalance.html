@@ -1,28 +1,29 @@
-<div class="module">
-    <div class="module__heading">
-        <i class="fas fa-wallet"></i>
-        <h2>{{ module.header }}</h2>
-    </div>
-    <div class="module__body">
-        <form action='#giftcardbalance' method='post'>
-            <input type="text" name="card_number" placeholder="Enter Code" value="{{search}}" class="input--900" />
-            <div class="form__submit"><button class="btn btn--primary cursorAura">Check Giftcard</button></div>
-        </form>
-    </div>
+<div class="module module--giftcard giftcard-check{% if search %} giftcard-check--open{% endif %}">
+    <details class="giftcard-check__details"{% if search %} open{% endif %}>
+        <summary class="giftcard-check__summary">
+            <span class="giftcard-check__prompt">Got a gift card?</span>
+            <span class="giftcard-check__cta">
+                <span class="giftcard-check__ctaText">Check balance</span>
+                <svg class="giftcard-check__chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.2 3.2 5 7l3.8-3.8-.9-.9L5 5.2 2.1 2.3z"/></svg>
+            </span>
+        </summary>
+        <div class="giftcard-check__panel">
+            <form action="#giftcardbalance" method="post" class="giftcard-check__form">
+                <label class="giftcard-check__label" for="apexGiftCardCode">Code</label>
+                <div class="giftcard-check__row">
+                    <input id="apexGiftCardCode" type="text" name="card_number" placeholder="Enter code" value="{{ search }}" class="input--900" autocomplete="off" spellcheck="false" />
+                    <button type="submit" class="btn btn--primary cursorAura">Check</button>
+                </div>
+            </form>
+            {% if search %}
+                {% if giftcard == false or giftcard.card_number == false %}
+                    <p class="giftcard-check__msg giftcard-check__msg--bad">No card found for that code.</p>
+                {% elseif giftcard.void == 1 %}
+                    <p class="giftcard-check__msg giftcard-check__msg--bad">This gift card has been voided.</p>
+                {% else %}
+                    <p class="giftcard-check__msg giftcard-check__msg--ok">Balance <strong>{{ giftcard.remaining_balance }} {{ store.currency }}</strong></p>
+                {% endif %}
+            {% endif %}
+        </div>
+    </details>
 </div>
-
-{% if search %}
-    {% if giftcard == false or giftcard.card_number == false %}
-        <div class="alert alert--danger">
-            <p>No card found!</p>
-        </div>
-    {% elseif giftcard.void == 1 %}
-        <div class="alert alert--danger">
-            <p>This gift card has been marked as void.</p>
-        </div>
-    {% else %}
-        <div class="alert alert--success">
-            <p>Your giftcard balance is <b>{{ giftcard.remaining_balance }} {{ store.currency }}</b>.</p>
-        </div>
-    {% endif %}
-{% endif %}

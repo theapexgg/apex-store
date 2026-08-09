@@ -1,21 +1,9 @@
 {% extends "layout.html" %}
 
 {% block content %}
-	<div class="body">
-	    <div>
-    	    <div class="sidebar">
-    			{{ modules|raw }}
-    		</div>
-		</div>
+	<div class="body body--hub">
 		<div class="content">
 		    <div class="featured">{{ modules|raw }}</div>
-		    
-		    {% if announcement %}
-		    <div class="announcement cursorAura">
-		        <div class="tag tag--light">Announcement</div>
-		        <p>{{announcement}}</p>
-		    </div>
-		    {% endif %}
 
 			<section class="store-hub">
 				<div class="store-hub__intro">
@@ -82,6 +70,8 @@
 					</div>
 				</div>
 
+				<aside class="store-hub__giftcard" id="hubGiftcard" aria-label="Gift card balance" hidden></aside>
+
 				<p class="store-hub__legal">All sales are final. Chargebacks result in a permanent network blacklist.</p>
 
 				{% if index.description %}
@@ -98,14 +88,32 @@
 	<script>
 		(function () {
 			var btn = document.getElementById("hubCopyIp");
-			if (!btn) return;
-			btn.addEventListener("click", function () {
-				var ip = btn.getAttribute("data-ip") || "";
-				var popup = document.querySelector(".popup");
-				var popupBack = document.querySelector(".popupBack");
-				if (typeof copyTextToClipboard === "function") copyTextToClipboard(ip);
-				if (typeof popupDisplay === "function" && popup && popupBack) popupDisplay(popup, popupBack, "block");
-			});
+			if (btn) {
+				btn.addEventListener("click", function () {
+					var ip = btn.getAttribute("data-ip") || "";
+					var popup = document.querySelector(".popup");
+					var popupBack = document.querySelector(".popupBack");
+					if (typeof copyTextToClipboard === "function") copyTextToClipboard(ip);
+					if (typeof popupDisplay === "function" && popup && popupBack) popupDisplay(popup, popupBack, "block");
+				});
+			}
+
+			/* Gift card: homepage hub only — move out of featured, hide everywhere else via CSS */
+			var slot = document.getElementById("hubGiftcard");
+			var giftInput = document.querySelector('.featured input[name="card_number"]');
+			var giftMod = giftInput && giftInput.closest(".module");
+			if (slot && giftMod && !slot.contains(giftMod)) {
+				giftMod.classList.add("module--giftcard", "giftcard-check");
+				slot.appendChild(giftMod);
+				slot.hidden = false;
+				var details = slot.querySelector(".giftcard-check__details");
+				var codeInput = slot.querySelector('input[name="card_number"]');
+				if (details && codeInput) {
+					details.addEventListener("toggle", function () {
+						if (details.open) window.setTimeout(function () { codeInput.focus(); }, 40);
+					});
+				}
+			}
 		})();
 	</script>
 {% endblock %}

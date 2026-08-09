@@ -9,11 +9,11 @@
 
 	{% if 'pantheon' in catName %}
 		{% set catEyebrow = "Ranks · Realm" %}
-		{% set catLead = "Pantheon realm ranks — permanent upgrades for the fight. Delivered instantly to play.theapex.gg." %}
+		{% set catLead = "Permanent upgrades for the Pantheon path — delivered instantly to play.theapex.gg." %}
 		{% set catImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/c82f13f4b6f977806bfc6dea196877b1dc09c607.PNG" %}
 	{% elseif 'colosseum' in catName %}
 		{% set catEyebrow = "Ranks · Realm" %}
-		{% set catLead = "Colosseum realm ranks — permanent upgrades for the fight. Delivered instantly to play.theapex.gg." %}
+		{% set catLead = "Permanent upgrades for the Colosseum path — delivered instantly to play.theapex.gg." %}
 		{% set catImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/c82f13f4b6f977806bfc6dea196877b1dc09c607.PNG" %}
 	{% elseif 'rank' in catName %}
 		{% set catEyebrow = "Ranks" %}
@@ -29,21 +29,14 @@
 		{% set catImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/83cc8d9e04aa2b06d804ea73112edac34e5041df.png" %}
 	{% endif %}
 
-	<div class="body">
-	    <div>
-    	    <div class="sidebar">
-    			{{ modules|raw }}
-    		</div>
-		</div>
+	<div class="body body--hub">
 		<div class="content">
 		    <div class="featured">{{ modules|raw }}</div>
 
 			<section class="category-hub">
 				<div class="category-hub__intro{% if catImage %} category-hub__intro--art{% endif %}">
 					{% if catImage %}
-						<span class="category-hub__artWrap" aria-hidden="true">
-							<img class="category-hub__art unselectable" src="{{ catImage }}" alt="" width="104" height="104" decoding="async" />
-						</span>
+						<img class="category-hub__art unselectable" src="{{ catImage }}" alt="" width="88" height="88" decoding="async" aria-hidden="true" />
 					{% endif %}
 					<p class="store-hub__eyebrow">{{ catEyebrow }}</p>
 					<h1>{{ category.name }}</h1>
@@ -86,7 +79,18 @@
 							{% for sub in category.subcategories %}
 								{% if sub.id != category.id %}
 									{% set subName = sub.name|lower %}
-									<a href="/category/{{ sub.id }}" class="category-hub__chooserCard cursorAura cursorAura--dim">
+									{% set subImage = null %}
+									{% if 'pantheon' in subName or 'colosseum' in subName or 'rank' in subName %}
+										{% set subImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/c82f13f4b6f977806bfc6dea196877b1dc09c607.PNG" %}
+									{% elseif 'crate' in subName or 'key' in subName %}
+										{% set subImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/6b097523324770fda7e2f85e9dc7d148d555f56e.png" %}
+									{% elseif 'pass' in subName or 'progression' in subName %}
+										{% set subImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/83cc8d9e04aa2b06d804ea73112edac34e5041df.png" %}
+									{% endif %}
+									<a href="/category/{{ sub.id }}" class="category-hub__chooserCard{% if subImage %} category-hub__chooserCard--art{% endif %} cursorAura cursorAura--dim">
+										{% if subImage %}
+											<img class="category-hub__chooserArt unselectable" src="{{ subImage }}" alt="" width="84" height="84" decoding="async" aria-hidden="true" />
+										{% endif %}
 										<span class="store-hub__cardIndex">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
 										<h2>{{ sub.name }}</h2>
 										{% if 'pantheon' in subName %}
@@ -104,69 +108,72 @@
 					</div>
 
 				{% elseif category.packages|length > 0 %}
-				    <div class="category-hub__grid category {% if category.displayType == "list" %}category--list{% else %}category--images{% endif %}">
-						{% if category.displayType == "list" %}
-						    {% for package in category.packages %}
-						        <div class="package">
-                                    <div class="package__info">
-                                        <h3>{{ package.name[:25] }}</h3>
-                                        <div class="package__tags">
-                                            <span class="tag tag--price">{{ package.price|money }} {{ basket.currency }}</span>
-                                            {% if package.countdownEnds %}
-                                                <span class="tag tag--danger"><i class="fas fa-stopwatch"></i>Ending Soon</span>
-                                            {% endif %}
-                                            {% if package.discount.applied %}
-					                  		    <p class="price--discounted text--title">{{ package.discount.original|money }} {{ basket.currency }}</p>
-					                  		{% endif %}
-				                  		</div>
-                                    </div>
-                                    <div class="package__buttons {% if not package.basket %}package__buttons--outBasket{% endif %}">
-                                        <a href="javascript:void(0);" data-remote="/package/{{ package.id }}" class="iconBoxed iconBoxed--rounded package__infoModal toggle-modal cursorAura cursorAura--dim"><i class="fas fa-info"></i></a>
-                                        {% if package.basket %}
-                                            <span>Quantity:</span>
-                                            <a href="#" onclick="subtractPackage({{package.id}})" class="iconBoxed iconBoxed--rounded package__remove cursorAura"><i class="fas fa-minus"></i></a>
-                                            <input type="text" class="package__quantity" name="quantity[{{ package.id }}]" value="{{ package.quantity }}" {% if package.price == 0.00 or package.disableQuantity %}disabled="disabled"{% endif %} maxlength="3"/>
-                                            <a href="/checkout/packages/add/{{ package.id }}" class="iconBoxed iconBoxed--rounded package__add cursorAura"><i class="fas fa-plus"></i></a>
-                                        {% else %}
-                                            <a href="/checkout/packages/add/{{ package.id }}" class="btn btn--primary cursorAura">Add to Cart</a>
-                                        {% endif %}
-                                    </div>
-                                </div>
-						    {% endfor %}
-						{% else %}
-							{% for package in category.packages %}
-							    <div class="package">
-							        {% if onSaleTag and package.discount.applied %}
-							            <span class="tag tag--danger tag--right">On Sale</span>
-							        {% endif %}
-                                    <div class="package__image">
-                                        <a href="javascript:void(0);" data-remote="/package/{{ package.id }}" class="toggle-modal">
-                                            <img src="{{ package.image.url }}" alt="{{ package.name }}" />
-                                        </a>
-                                    </div>
-                                    <div class="package__info">
-                                        <h2>{{ package.name[:20] }}</h2>
-                                        {% if package.customPrice == false and package.price > 0.00 %}
-                                            <div class="package__tags">
-                                                {% if package.discount.applied %}
-				                  					<span class="price--discounted text--title">{{ package.discount.original|money }} {{ basket.currency }}</span>
-				                  				{% endif %}
-												<span class="tag tag--price">{{ package.price|money }} {{ basket.currency }}</span>
-                                            </div>
-                                        {% endif %}
-                                    </div>
-                                    <div class="package__buttons">
-                                        {% if package.basket %}
-                                            <a href="#" onclick="subtractPackage({{package.id}})" class="iconBoxed iconBoxed--rounded package__remove cursorAura"><i class="fas fa-minus"></i></a>
-                                            <input type="text" class="package__quantity" name="quantity[{{ package.id }}]" value="{{ package.quantity }}" {% if package.price == 0.00 or package.disableQuantity %}disabled="disabled"{% endif %} maxlength="3"/>
-                                            <a href="/checkout/packages/add/{{ package.id }}" class="iconBoxed iconBoxed--rounded package__add cursorAura"><i class="fas fa-plus"></i></a>
-                                        {% else %}
-                                            <a href="/checkout/packages/add/{{ package.id }}" class="btn btn--primary cursorAura">Add to Cart</a>
-                                        {% endif %}
-                                    </div>
-                                </div>
-							{% endfor %}
-						{% endif %}
+					<div class="category-hub__shop">
+						<p class="category-hub__shopLabel">Packages</p>
+					    <div class="category-hub__grid category {% if category.displayType == "list" %}category--list{% else %}category--images{% endif %}">
+							{% if category.displayType == "list" %}
+							    {% for package in category.packages %}
+							        <div class="package">
+	                                    <div class="package__info">
+	                                        <h3>{{ package.name[:25] }}</h3>
+	                                        <div class="package__tags">
+	                                            <span class="tag tag--price">{{ package.price|money }} {{ basket.currency }}</span>
+	                                            {% if package.countdownEnds %}
+	                                                <span class="tag tag--danger"><i class="fas fa-stopwatch"></i>Ending Soon</span>
+	                                            {% endif %}
+	                                            {% if package.discount.applied %}
+						                  		    <p class="price--discounted text--title">{{ package.discount.original|money }} {{ basket.currency }}</p>
+						                  		{% endif %}
+					                  		</div>
+	                                    </div>
+	                                    <div class="package__buttons {% if not package.basket %}package__buttons--outBasket{% endif %}">
+	                                        <a href="javascript:void(0);" data-remote="/package/{{ package.id }}" class="iconBoxed iconBoxed--rounded package__infoModal toggle-modal cursorAura cursorAura--dim"><i class="fas fa-info"></i></a>
+	                                        {% if package.basket %}
+	                                            <span>Quantity:</span>
+	                                            <a href="#" onclick="subtractPackage({{package.id}})" class="iconBoxed iconBoxed--rounded package__remove cursorAura"><i class="fas fa-minus"></i></a>
+	                                            <input type="text" class="package__quantity" name="quantity[{{ package.id }}]" value="{{ package.quantity }}" {% if package.price == 0.00 or package.disableQuantity %}disabled="disabled"{% endif %} maxlength="3"/>
+	                                            <a href="/checkout/packages/add/{{ package.id }}" class="iconBoxed iconBoxed--rounded package__add cursorAura"><i class="fas fa-plus"></i></a>
+	                                        {% else %}
+	                                            <a href="/checkout/packages/add/{{ package.id }}" class="btn btn--primary cursorAura">Add to Cart</a>
+	                                        {% endif %}
+	                                    </div>
+	                                </div>
+							    {% endfor %}
+							{% else %}
+								{% for package in category.packages %}
+								    <div class="package">
+								        {% if onSaleTag and package.discount.applied %}
+								            <span class="tag tag--danger tag--right">On Sale</span>
+								        {% endif %}
+	                                    <div class="package__image">
+	                                        <a href="javascript:void(0);" data-remote="/package/{{ package.id }}" class="toggle-modal">
+	                                            <img src="{{ package.image.url }}" alt="{{ package.name }}" />
+	                                        </a>
+	                                    </div>
+	                                    <div class="package__info">
+	                                        <h2>{{ package.name[:20] }}</h2>
+	                                        {% if package.customPrice == false and package.price > 0.00 %}
+	                                            <div class="package__tags">
+	                                                {% if package.discount.applied %}
+					                  					<span class="price--discounted text--title">{{ package.discount.original|money }} {{ basket.currency }}</span>
+					                  				{% endif %}
+													<span class="tag tag--price">{{ package.price|money }} {{ basket.currency }}</span>
+	                                            </div>
+	                                        {% endif %}
+	                                    </div>
+	                                    <div class="package__buttons">
+	                                        {% if package.basket %}
+	                                            <a href="#" onclick="subtractPackage({{package.id}})" class="iconBoxed iconBoxed--rounded package__remove cursorAura"><i class="fas fa-minus"></i></a>
+	                                            <input type="text" class="package__quantity" name="quantity[{{ package.id }}]" value="{{ package.quantity }}" {% if package.price == 0.00 or package.disableQuantity %}disabled="disabled"{% endif %} maxlength="3"/>
+	                                            <a href="/checkout/packages/add/{{ package.id }}" class="iconBoxed iconBoxed--rounded package__add cursorAura"><i class="fas fa-plus"></i></a>
+	                                        {% else %}
+	                                            <a href="/checkout/packages/add/{{ package.id }}" class="btn btn--primary cursorAura">Add to Cart</a>
+	                                        {% endif %}
+	                                    </div>
+	                                </div>
+								{% endfor %}
+							{% endif %}
+						</div>
 					</div>
 				{% else %}
 					<p class="category__empty">No packages in this category yet.</p>
