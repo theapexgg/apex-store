@@ -16,15 +16,96 @@
 		        <p>{{announcement}}</p>
 		    </div>
 		    {% endif %}
-		    
-			<div class="panel">
-				<div class="panel__heading">
-				    <h1>{{store.name}}</h1>
-			    </div>
-				<div class="panel__body markup__body">
-			  		{{ index.description|raw }}
+
+			<section class="store-hub">
+				<div class="store-hub__intro">
+					<p class="store-hub__eyebrow">Official Store</p>
+					<h1>Gear up for the fight</h1>
+					<p class="store-hub__lead">
+						Permanent ranks, crate keys, and battle pass boosts — one-time purchases, delivered instantly to <span class="text--title">play.theapex.gg</span>.
+					</p>
 				</div>
-			</div>
+
+				<div class="store-hub__destinations">
+					{% for category in store.categories %}
+						{% set catName = category.name|lower %}
+						{% set hubImage = null %}
+						{% if 'crate' in catName or 'key' in catName %}
+							{% set hubImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/6b097523324770fda7e2f85e9dc7d148d555f56e.png" %}
+						{% elseif 'pass' in catName or 'progression' in catName %}
+							{% set hubImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/83cc8d9e04aa2b06d804ea73112edac34e5041df.png" %}
+						{% elseif 'rank' in catName %}
+							{% set hubImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/c82f13f4b6f977806bfc6dea196877b1dc09c607.PNG" %}
+						{% endif %}
+
+						{% if category.subcategories|length > 0 %}
+							<div class="store-hub__card store-hub__card--split{% if hubImage %} store-hub__card--art{% endif %}">
+								<a href="/category/{{ category.id }}" class="store-hub__cardMain cursorAura cursorAura--dim">
+									{% if hubImage %}
+										<img class="store-hub__cardArt unselectable" src="{{ hubImage }}" alt="" aria-hidden="true" />
+									{% endif %}
+									<span class="store-hub__cardIndex">0{{ loop.index }}</span>
+									<h2>{{ category.name }}</h2>
+									<p>Choose your realm path</p>
+									<span class="store-hub__cardCta">Browse all</span>
+								</a>
+								<div class="store-hub__cardSubs">
+									{% for subcategory in category.subcategories %}
+										{% if subcategory.id != category.id %}
+											<a href="/category/{{ subcategory.id }}">{{ subcategory.name }}</a>
+										{% endif %}
+									{% endfor %}
+								</div>
+							</div>
+						{% else %}
+							<a href="/category/{{ category.id }}" class="store-hub__card{% if hubImage %} store-hub__card--art{% endif %} cursorAura cursorAura--dim">
+								{% if hubImage %}
+									<img class="store-hub__cardArt unselectable" src="{{ hubImage }}" alt="" aria-hidden="true" />
+								{% endif %}
+								<span class="store-hub__cardIndex">0{{ loop.index }}</span>
+								<h2>{{ category.name }}</h2>
+								<p>Browse packages</p>
+								<span class="store-hub__cardCta">Shop</span>
+							</a>
+						{% endif %}
+					{% endfor %}
+				</div>
+
+				<div class="store-hub__support">
+					<div>
+						<h3>Need help?</h3>
+						<p>Delivery usually lands within minutes. If something’s stuck past 20 minutes, ping staff on Discord or email <a href="mailto:support@theapex.gg">support@theapex.gg</a>.</p>
+					</div>
+					<div class="store-hub__supportActions">
+						<a class="btn btn--primary cursorAura" href="{{ discord }}" target="_blank" rel="noopener">Discord</a>
+						<button type="button" class="btn btn--dark cursorAura" id="hubCopyIp" data-ip="{{ server }}">Copy IP</button>
+					</div>
+				</div>
+
+				<p class="store-hub__legal">All sales are final. Chargebacks result in a permanent network blacklist.</p>
+
+				{% if index.description %}
+				<details class="store-hub__extra">
+					<summary>Store notes</summary>
+					<div class="markup__body">
+						{{ index.description|raw }}
+					</div>
+				</details>
+				{% endif %}
+			</section>
 		</div>
 	</div>
+	<script>
+		(function () {
+			var btn = document.getElementById("hubCopyIp");
+			if (!btn) return;
+			btn.addEventListener("click", function () {
+				var ip = btn.getAttribute("data-ip") || "";
+				var popup = document.querySelector(".popup");
+				var popupBack = document.querySelector(".popupBack");
+				if (typeof copyTextToClipboard === "function") copyTextToClipboard(ip);
+				if (typeof popupDisplay === "function" && popup && popupBack) popupDisplay(popup, popupBack, "block");
+			});
+		})();
+	</script>
 {% endblock %}

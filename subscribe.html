@@ -16,7 +16,7 @@
                             <div class="package__info">
                                 <h3>{{ basket.packages[0].name }}</h3>
                                 <div class="package__tags">
-                                    <span class="tag tag--left tag--700">{{ basket.packages[0].price|money }} {{ basket.currency }}</span>
+                                    <span class="tag tag--price">{{ basket.packages[0].price|money }} {{ basket.currency }}</span>
                                     <span class="tag tag--700"><i class="fas fa-redo-alt"></i>{{ basket.packages[0].expiryPeriod }}</span>
                                     {% if package.ign != "" %}
                                         <span class="tag tag--gift tag--700"><i class="fas fa-gift"></i>{{ package.ign }}</span>
