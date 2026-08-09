@@ -1,8 +1,30 @@
 {% if module.display %}
-    <a href="javascript:void(0);" data-remote="/package/{{ module.package.id }}" class="module module--featured toggle-modal cursorAura cursorAura--dim">
+    {% set pkgName = module.package.name|lower %}
+    {% set scope = 'network' %}
+    {% set scopeLabel = 'Network' %}
+
+    {% if 'pantheon' in pkgName %}
+        {% set scope = 'realm' %}
+        {% set scopeLabel = 'Pantheon' %}
+    {% elseif 'colosseum' in pkgName %}
+        {% set scope = 'realm' %}
+        {% set scopeLabel = 'Colosseum' %}
+    {% elseif 'rank' in pkgName %}
+        {% set scope = 'realm' %}
+        {% set scopeLabel = 'Realms' %}
+    {% elseif 'pass' in pkgName or 'battle' in pkgName or 'progression' in pkgName %}
+        {% set scope = 'network' %}
+        {% set scopeLabel = 'Network' %}
+    {% elseif 'crate' in pkgName or 'key' in pkgName %}
+        {% set scope = 'network' %}
+        {% set scopeLabel = 'Network' %}
+    {% endif %}
+
+    <a href="javascript:void(0);" data-remote="/package/{{ module.package.id }}" class="module module--featured module--featured--scope-{{ scope }} toggle-modal cursorAura cursorAura--dim">
         <div class="module--featured__meta">
             <h2>{{module.package.name[:20]}}</h2>
             <div class="module--featured__price">
+                <span class="scope-pill scope-pill--{{ scope }}">{{ scopeLabel }}</span>
                 <span class="tag tag--price">{{module.package.price|money}} {{module.package.currency}}</span>
                 {% if module.package.discount.applied %}
                     <p class="price--discounted text--title">{{ module.package.discount.original|money }} {{ module.package.currency }}</p>

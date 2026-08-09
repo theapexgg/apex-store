@@ -2297,7 +2297,7 @@ VARIABLES
     display: block;
     color: var(--color-primary);
  }
- /* Featured Package — works with new BEM markup and live bare <div> structure */
+ /* Featured Package — Scope language (realm copper spine vs network cream) */
  .module--featured,
  a.module--featured {
      display: flex;
@@ -2312,15 +2312,23 @@ VARIABLES
      overflow: hidden;
      text-decoration: none !important;
      color: inherit;
+     background: var(--color-black-500);
+     border: 1px solid rgba(201, 154, 63, 0.28);
+     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+     transition: border-color 0.2s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease, background 0.2s ease;
  }
- .module--featured::before {
-     content: '';
-     position: absolute;
-     inset: 0 0 auto 0;
-     height: 2px;
-     background: linear-gradient(90deg, transparent, var(--color-gold-bright), transparent);
-     opacity: 0;
-     transition: opacity 0.2s ease;
+ .module--featured--scope-realm,
+ a.module--featured--scope-realm {
+     box-shadow:
+         inset 3px 0 0 0 #703000,
+         0 14px 36px rgba(0, 0, 0, 0.45);
+ }
+ .module--featured--scope-network,
+ a.module--featured--scope-network {
+     background:
+         linear-gradient(135deg, rgba(252, 230, 128, 0.07), transparent 50%),
+         var(--color-black-500);
+     border-color: rgba(252, 230, 128, 0.32);
  }
  .module--featured:hover {
      border-color: var(--color-gold-deep);
@@ -2329,8 +2337,17 @@ VARIABLES
      text-decoration: none !important;
      color: inherit;
  }
- .module--featured:hover::before {
-     opacity: 1;
+ .module--featured--scope-realm:hover,
+ a.module--featured--scope-realm:hover {
+     border-color: #a05000;
+     box-shadow:
+         inset 3px 0 0 0 #d9992b,
+         0 18px 40px rgba(112, 48, 0, 0.28);
+ }
+ .module--featured--scope-network:hover,
+ a.module--featured--scope-network:hover {
+     border-color: rgba(252, 230, 128, 0.5);
+     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
  }
  .module--featured__meta,
  .module--featured > div:first-child {
@@ -2339,7 +2356,7 @@ VARIABLES
      display: flex;
      flex-direction: column;
      justify-content: center;
-     gap: 0.7rem;
+     gap: 0.55rem;
      padding: 0;
  }
  .module--featured h2 {
@@ -2384,6 +2401,28 @@ VARIABLES
      object-fit: contain;
      margin: 0;
      filter: drop-shadow(0 4px 12px rgba(201, 154, 63, 0.25));
+ }
+
+ /* Scope pills — realm vs network */
+ .scope-pill {
+     display: inline-flex;
+     align-items: center;
+     padding: 0.28rem 0.55rem;
+     font-size: 0.68rem;
+     font-weight: 600;
+     letter-spacing: 0.12em;
+     text-transform: uppercase;
+     line-height: 1.2;
+ }
+ .scope-pill--realm {
+     border: 1px solid rgba(160, 80, 0, 0.45);
+     color: #e8b060;
+     background: rgba(144, 64, 0, 0.18);
+ }
+ .scope-pill--network {
+     border: 1px solid rgba(252, 230, 128, 0.45);
+     color: #fce680;
+     background: rgba(252, 230, 128, 0.08);
  }
  .nav__mobileOnly {
      display: none;
@@ -2467,6 +2506,7 @@ VARIABLES
          grid-template-columns: repeat(3, 1fr);
      }
  }
+ /* Scope language — black-500 surface; realm = copper spine, network = cream wash */
  .store-hub__card,
  .store-hub__cardMain {
      display: flex;
@@ -2477,25 +2517,26 @@ VARIABLES
      height: 100%;
      box-sizing: border-box;
      padding: 1.35rem 1.4rem 1.25rem;
-     background: var(--color-bg-card);
-     border: 1px solid var(--color-border);
-     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+     background: var(--color-black-500);
+     border: 1px solid rgba(201, 154, 63, 0.28);
+     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
      text-decoration: none !important;
      color: inherit;
      position: relative;
      overflow: hidden;
-     transition: border-color 0.2s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease;
+     transition: border-color 0.2s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease, background 0.2s ease;
  }
- .store-hub__card::before,
- .store-hub__cardMain::before {
-     content: '';
-     position: absolute;
-     inset: 0 0 auto 0;
-     height: 2px;
-     background: linear-gradient(90deg, transparent, var(--color-gold-bright), transparent);
-     opacity: 0;
-     transition: opacity 0.2s ease;
-     z-index: 2;
+ .store-hub__card--scope-network {
+     background:
+         linear-gradient(135deg, rgba(252, 230, 128, 0.07), transparent 50%),
+         var(--color-black-500);
+     border-color: rgba(252, 230, 128, 0.32);
+ }
+ .store-hub__card--scope-realm,
+ .store-hub__card--split {
+     box-shadow:
+         inset 3px 0 0 0 #703000,
+         0 14px 36px rgba(0, 0, 0, 0.45);
  }
  .store-hub__card:hover,
  .store-hub__cardMain:hover {
@@ -2503,21 +2544,27 @@ VARIABLES
      transform: translateY(-2px);
      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
  }
+ .store-hub__card--scope-network:hover {
+     border-color: rgba(252, 230, 128, 0.5);
+ }
+ .store-hub__card--scope-realm:hover {
+     border-color: #a05000;
+     box-shadow:
+         inset 3px 0 0 0 #d9992b,
+         0 18px 40px rgba(112, 48, 0, 0.28);
+ }
  /* Split card: only lift the main block — hovering realm links shouldn't move the art */
  .store-hub__card--split:hover {
      transform: none;
-     border-color: var(--color-border);
-     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+     border-color: rgba(201, 154, 63, 0.28);
+     box-shadow:
+         inset 3px 0 0 0 #703000,
+         0 14px 36px rgba(0, 0, 0, 0.45);
  }
  .store-hub__card--split:hover > .store-hub__cardMain:hover {
      border-color: transparent;
- }
- .store-hub__card:hover::before,
- .store-hub__cardMain:hover::before {
-     opacity: 1;
- }
- .store-hub__card--split:hover::before {
-     opacity: 0;
+     transform: none;
+     box-shadow: none;
  }
  .store-hub__card--art:not(.store-hub__card--split) {
      padding-right: 6.75rem;
@@ -2526,10 +2573,12 @@ VARIABLES
  .store-hub__card--art h2,
  .store-hub__card--art > p,
  .store-hub__card--art .store-hub__cardCta,
+ .store-hub__card--art .scope-pill,
  .store-hub__card--split.store-hub__card--art .store-hub__cardMain .store-hub__cardIndex,
  .store-hub__card--split.store-hub__card--art .store-hub__cardMain h2,
  .store-hub__card--split.store-hub__card--art .store-hub__cardMain > p,
- .store-hub__card--split.store-hub__card--art .store-hub__cardMain .store-hub__cardCta {
+ .store-hub__card--split.store-hub__card--art .store-hub__cardMain .store-hub__cardCta,
+ .store-hub__card--split.store-hub__card--art .store-hub__cardMain .scope-pill {
      position: relative;
      z-index: 2;
  }
@@ -2545,7 +2594,8 @@ VARIABLES
      pointer-events: none;
      z-index: 1;
      transform: translate3d(0, 0, 0);
-     transition: transform 0.28s var(--ease-out), opacity 0.2s ease;
+     filter: drop-shadow(0 6px 14px rgba(201, 154, 63, 0.18));
+     transition: transform 0.28s var(--ease-out), opacity 0.2s ease, filter 0.2s ease;
  }
  .store-hub__card--split .store-hub__cardArt {
      top: auto;
@@ -2564,10 +2614,10 @@ VARIABLES
      padding: 0;
      min-height: 100%;
      height: 100%;
-     background: var(--color-bg-card);
-     border: 1px solid var(--color-border);
-     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+     background: var(--color-black-500);
+     border: 1px solid rgba(201, 154, 63, 0.28);
      overflow: hidden;
+     position: relative;
  }
  .store-hub__card--split .store-hub__cardMain {
      flex: 1 1 auto;
@@ -2575,6 +2625,7 @@ VARIABLES
      min-height: 9.5rem;
      border: none;
      box-shadow: none;
+     background: transparent;
      padding-right: 6.75rem;
      overflow: hidden;
  }
@@ -2614,8 +2665,8 @@ VARIABLES
      width: 100%;
      margin: 0;
      padding: 0;
-     border-top: 1px solid var(--color-border);
-     background: rgba(0, 0, 0, 0.28);
+     border-top: 1px solid rgba(201, 154, 63, 0.2);
+     background: rgba(0, 0, 0, 0.42);
  }
  .store-hub__cardSubs a {
      display: block;
@@ -2629,7 +2680,7 @@ VARIABLES
      text-transform: uppercase;
      color: var(--color-text);
      text-decoration: none !important;
-     border-bottom: 1px solid var(--color-border);
+     border-bottom: 1px solid rgba(201, 154, 63, 0.12);
      transition: color 0.15s ease, background 0.15s ease, padding-left 0.15s ease;
  }
  .store-hub__cardSubs a:last-child {
@@ -2695,72 +2746,150 @@ VARIABLES
      margin: 0 !important;
      padding: 0 !important;
      width: fit-content;
-     max-width: min(24rem, 100%);
+     max-width: 100%;
  }
  .store-hub__giftcard .module__heading {
      display: none !important;
  }
- .giftcard-check__summary {
-     list-style: none;
+
+ /* Compact trigger — same hub placement */
+ .giftcard-check__trigger {
      display: inline-flex;
      align-items: center;
      flex-wrap: wrap;
-     gap: 0.45rem 0.7rem;
+     gap: 0.45rem 0.75rem;
+     margin: 0;
+     padding: 0.55rem 0.85rem;
+     background: var(--color-black-500);
+     border: 1px solid rgba(201, 154, 63, 0.28);
+     box-shadow: inset 3px 0 0 0 #703000;
+     color: inherit;
      cursor: pointer;
-     user-select: none;
-     padding: 0.2rem 0;
+     transition: border-color 0.2s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease;
  }
- .giftcard-check__summary::-webkit-details-marker,
- .giftcard-check__summary::marker {
-     display: none;
-     content: "";
+ .giftcard-check__trigger:hover {
+     border-color: #a05000;
+     transform: translateY(-1px);
+     box-shadow:
+         inset 3px 0 0 0 #d9992b,
+         0 10px 24px rgba(112, 48, 0, 0.22);
  }
- .giftcard-check__prompt {
-     font-size: 0.9rem;
-     color: var(--color-dark-text, #a9a493);
+ .giftcard-check__triggerLabel {
+     font-size: 0.88rem;
+     color: var(--color-text);
  }
- .giftcard-check__cta {
-     display: inline-flex;
-     align-items: center;
-     gap: 0.35rem;
+ .giftcard-check__triggerCta {
      font-family: var(--font-family-title);
      font-size: 0.7rem;
      font-weight: 600;
      letter-spacing: 0.14em;
      text-transform: uppercase;
+     color: var(--color-gold-bright);
+ }
+
+ /* Modal */
+ html.giftcard-modal-open {
+     overflow: hidden;
+ }
+ .giftcard-modal {
+     position: fixed;
+     inset: 0;
+     z-index: 12000;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     padding: 1.25rem;
+ }
+ .giftcard-modal[hidden] {
+     display: none !important;
+ }
+ .giftcard-modal__backdrop {
+     position: absolute;
+     inset: 0;
+     margin: 0;
+     padding: 0;
+     border: 0;
+     background: rgba(2, 2, 1, 0.78);
+     cursor: pointer;
+ }
+ .giftcard-modal__dialog {
+     position: relative;
+     z-index: 1;
+     width: min(26rem, 100%);
+     padding: 1.65rem 1.5rem 1.5rem;
+     background:
+         linear-gradient(165deg, rgba(42, 24, 8, 0.55) 0%, transparent 42%),
+         var(--color-black-500);
+     border: 1px solid rgba(201, 154, 63, 0.32);
+     box-shadow:
+         inset 3px 0 0 0 #703000,
+         0 28px 64px rgba(0, 0, 0, 0.65);
+     animation: giftcardModalIn 0.28s var(--ease-out);
+ }
+ @keyframes giftcardModalIn {
+     from { opacity: 0; transform: translateY(10px) scale(0.98); }
+     to { opacity: 1; transform: translateY(0) scale(1); }
+ }
+ .giftcard-modal__close {
+     position: absolute;
+     top: 0.85rem;
+     right: 0.85rem;
+     width: 2.25rem;
+     height: 2.25rem;
+     display: inline-flex;
+     align-items: center;
+     justify-content: center;
+     margin: 0;
+     padding: 0;
+     border: 1px solid rgba(201, 154, 63, 0.22);
+     background: rgba(0, 0, 0, 0.35);
+     color: var(--color-text);
+     cursor: pointer;
+     transition: color 0.15s ease, border-color 0.15s ease;
+ }
+ .giftcard-modal__close:hover {
+     color: var(--color-gold-bright);
+     border-color: rgba(244, 207, 120, 0.4);
+ }
+ .giftcard-modal__head {
+     padding-right: 2.25rem;
+     margin-bottom: 1.25rem;
+ }
+ .giftcard-modal__eyebrow {
+     margin: 0 0 0.45rem;
+     font-size: 0.7rem;
+     font-weight: 600;
+     letter-spacing: 0.16em;
+     text-transform: uppercase;
      color: var(--color-gold);
-     border-bottom: 1px solid rgba(201, 154, 63, 0.45);
-     padding-bottom: 0.08rem;
  }
- .giftcard-check__chev {
-     display: block;
-     transition: transform 0.2s var(--ease-out);
+ .giftcard-modal__head h2 {
+     margin: 0 0 0.55rem;
+     font-size: 1.45rem;
+     letter-spacing: 0.06em;
+     color: var(--color-title);
  }
- .giftcard-check__details[open] .giftcard-check__chev {
-     transform: rotate(180deg);
+ .giftcard-modal__lead {
+     margin: 0;
+     font-size: 0.9rem;
+     line-height: 1.55;
+     color: var(--color-text);
  }
- .giftcard-check__details[open] .giftcard-check__cta {
-     border-bottom-color: transparent;
- }
- .giftcard-check__panel {
-     margin-top: 0.55rem;
-     width: min(22rem, 92vw);
- }
- .giftcard-check__label {
+ .giftcard-modal__label {
      position: absolute;
      width: 1px;
      height: 1px;
      overflow: hidden;
      clip: rect(0, 0, 0, 0);
  }
- .giftcard-check__row {
+ .giftcard-modal__row {
      display: flex;
      align-items: stretch;
-     border: 1px solid rgba(201, 154, 63, 0.28);
-     background: rgba(0, 0, 0, 0.35);
+     border: 1px solid rgba(201, 154, 63, 0.32);
+     background: rgba(0, 0, 0, 0.4);
      overflow: hidden;
  }
- .giftcard-check__row input[name="card_number"] {
+ .giftcard-modal__row input[name="card_number"] {
      flex: 1;
      min-width: 0;
      width: auto !important;
@@ -2768,27 +2897,64 @@ VARIABLES
      border: 0 !important;
      background: transparent !important;
      clip-path: none !important;
-     padding: 0.7rem 0.85rem !important;
+     padding: 0.85rem 1rem !important;
+     font-family: var(--font-family-title);
+     letter-spacing: 0.08em;
+     text-transform: uppercase;
  }
- .giftcard-check__row .btn {
+ .giftcard-modal__row .btn {
      flex: none;
      margin: 0 !important;
      width: auto !important;
-     min-width: 5.5rem;
+     min-width: 5.75rem;
      clip-path: none !important;
      border-radius: 0 !important;
      border: 0 !important;
-     border-left: 1px solid rgba(201, 154, 63, 0.28) !important;
+     border-left: 1px solid rgba(201, 154, 63, 0.32) !important;
  }
- .giftcard-check__msg {
-     margin: 0.55rem 0 0;
-     font-size: 0.84rem;
+ .giftcard-modal__result {
+     margin-top: 1.15rem;
+     padding: 1rem 1.05rem;
+     border: 1px solid rgba(201, 154, 63, 0.22);
+     background: rgba(0, 0, 0, 0.35);
  }
- .giftcard-check__msg--ok strong {
-     color: var(--color-gold-bright);
+ .giftcard-modal__result--ok {
+     border-color: rgba(252, 230, 128, 0.35);
+     box-shadow: inset 3px 0 0 0 #d9992b;
+ }
+ .giftcard-modal__result--bad {
+     border-color: rgba(194, 59, 44, 0.35);
+     box-shadow: inset 3px 0 0 0 #c23b2c;
+ }
+ .giftcard-modal__status {
+     margin: 0 0 0.35rem;
+     font-size: 0.68rem;
+     font-weight: 600;
+     letter-spacing: 0.14em;
+     text-transform: uppercase;
+     color: var(--color-text);
+ }
+ .giftcard-modal__balance {
+     margin: 0 0 0.4rem;
+     font-family: var(--font-family-display);
+     font-size: 2.1rem;
+     letter-spacing: 0.06em;
+     line-height: 1;
+     color: #fce680;
+ }
+ .giftcard-modal__balance span {
      font-family: var(--font-family-title);
+     font-size: 0.85rem;
+     letter-spacing: 0.12em;
+     color: var(--color-gold);
  }
- .giftcard-check__msg--bad {
+ .giftcard-modal__detail {
+     margin: 0;
+     font-size: 0.84rem;
+     line-height: 1.5;
+     color: var(--color-text);
+ }
+ .giftcard-modal__result--bad .giftcard-modal__status {
      color: #d4a0a0;
  }
  .store-hub__legal {
@@ -2951,9 +3117,11 @@ VARIABLES
      gap: 0.55rem;
      min-height: 11.5rem;
      padding: 1.35rem 1.4rem 1.25rem;
-     background: var(--color-bg-card);
-     border: 1px solid var(--color-border);
-     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+     background: var(--color-black-500);
+     border: 1px solid rgba(201, 154, 63, 0.28);
+     box-shadow:
+         inset 3px 0 0 0 #703000,
+         0 14px 36px rgba(0, 0, 0, 0.45);
      text-decoration: none !important;
      color: inherit;
      position: relative;
@@ -2963,28 +3131,18 @@ VARIABLES
  .category-hub__chooserCard--art {
      padding-right: 6.75rem;
  }
- .category-hub__chooserCard::before {
-     content: '';
-     position: absolute;
-     inset: 0 0 auto 0;
-     height: 2px;
-     background: linear-gradient(90deg, transparent, var(--color-gold-bright), transparent);
-     opacity: 0;
-     transition: opacity 0.2s ease;
-     z-index: 2;
- }
  .category-hub__chooserCard:hover {
-     border-color: var(--color-gold-deep);
+     border-color: #a05000;
      transform: translateY(-2px);
-     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
- }
- .category-hub__chooserCard:hover::before {
-     opacity: 1;
+     box-shadow:
+         inset 3px 0 0 0 #d9992b,
+         0 18px 40px rgba(112, 48, 0, 0.28);
  }
  .category-hub__chooserCard .store-hub__cardIndex,
  .category-hub__chooserCard h2,
  .category-hub__chooserCard > p,
- .category-hub__chooserCard .store-hub__cardCta {
+ .category-hub__chooserCard .store-hub__cardCta,
+ .category-hub__chooserCard .scope-pill {
      position: relative;
      z-index: 2;
  }
@@ -3000,7 +3158,8 @@ VARIABLES
      pointer-events: none;
      z-index: 1;
      transform: translate3d(0, 0, 0);
-     transition: transform 0.28s var(--ease-out), opacity 0.2s ease;
+     filter: drop-shadow(0 6px 14px rgba(201, 154, 63, 0.18));
+     transition: transform 0.28s var(--ease-out), opacity 0.2s ease, filter 0.2s ease;
  }
  .category-hub__chooserCard:hover .category-hub__chooserArt {
      opacity: 1;

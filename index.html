@@ -10,7 +10,7 @@
 					<p class="store-hub__eyebrow">Official Store</p>
 					<h1>Gear up for the fight</h1>
 					<p class="store-hub__lead">
-						Permanent ranks, crate keys, and battle pass boosts — one-time purchases, delivered instantly to <span class="text--title">play.theapex.gg</span>.
+						Ranks for Pantheon &amp; Colosseum, crate keys, and the battle pass — paid once, live on <span class="text--title">play.theapex.gg</span> in minutes.
 					</p>
 				</div>
 
@@ -27,12 +27,13 @@
 						{% endif %}
 
 						{% if category.subcategories|length > 0 %}
-							<div class="store-hub__card store-hub__card--split{% if hubImage %} store-hub__card--art{% endif %}">
+							<div class="store-hub__card store-hub__card--split store-hub__card--scope-realm{% if hubImage %} store-hub__card--art{% endif %}">
 								<a href="/category/{{ category.id }}" class="store-hub__cardMain cursorAura cursorAura--dim">
 									{% if hubImage %}
 										<img class="store-hub__cardArt unselectable" src="{{ hubImage }}" alt="" aria-hidden="true" />
 									{% endif %}
 									<span class="store-hub__cardIndex">0{{ loop.index }}</span>
+									<span class="scope-pill scope-pill--realm">Realms</span>
 									<h2>{{ category.name }}</h2>
 									<p>Choose your realm path</p>
 									<span class="store-hub__cardCta">Browse all</span>
@@ -46,11 +47,12 @@
 								</div>
 							</div>
 						{% else %}
-							<a href="/category/{{ category.id }}" class="store-hub__card{% if hubImage %} store-hub__card--art{% endif %} cursorAura cursorAura--dim">
+							<a href="/category/{{ category.id }}" class="store-hub__card store-hub__card--scope-network{% if hubImage %} store-hub__card--art{% endif %} cursorAura cursorAura--dim">
 								{% if hubImage %}
 									<img class="store-hub__cardArt unselectable" src="{{ hubImage }}" alt="" aria-hidden="true" />
 								{% endif %}
 								<span class="store-hub__cardIndex">0{{ loop.index }}</span>
+								<span class="scope-pill scope-pill--network">Network</span>
 								<h2>{{ category.name }}</h2>
 								<p>Browse packages</p>
 								<span class="store-hub__cardCta">Shop</span>
@@ -98,7 +100,7 @@
 				});
 			}
 
-			/* Gift card: homepage hub only — move out of featured, hide everywhere else via CSS */
+			/* Gift card: homepage hub only — move out of featured, wire modal */
 			var slot = document.getElementById("hubGiftcard");
 			var giftInput = document.querySelector('.featured input[name="card_number"]');
 			var giftMod = giftInput && giftInput.closest(".module");
@@ -106,14 +108,45 @@
 				giftMod.classList.add("module--giftcard", "giftcard-check");
 				slot.appendChild(giftMod);
 				slot.hidden = false;
-				var details = slot.querySelector(".giftcard-check__details");
-				var codeInput = slot.querySelector('input[name="card_number"]');
-				if (details && codeInput) {
-					details.addEventListener("toggle", function () {
-						if (details.open) window.setTimeout(function () { codeInput.focus(); }, 40);
-					});
-				}
 			}
+
+			var modal = document.getElementById("giftcardModal");
+			var openBtn = document.getElementById("giftcardOpen");
+			var closeBtn = document.getElementById("giftcardClose");
+			var backdrop = document.getElementById("giftcardBackdrop");
+			var codeInput = document.getElementById("apexGiftCardCode");
+			var lastFocus = null;
+
+			if (modal && modal.parentElement !== document.body) {
+				document.body.appendChild(modal);
+			}
+
+			function openGiftModal() {
+				if (!modal) return;
+				lastFocus = document.activeElement;
+				modal.hidden = false;
+				document.documentElement.classList.add("giftcard-modal-open");
+				window.setTimeout(function () {
+					if (codeInput) {
+						codeInput.focus();
+						if (codeInput.select) codeInput.select();
+					}
+				}, 40);
+			}
+			function closeGiftModal() {
+				if (!modal) return;
+				modal.hidden = true;
+				document.documentElement.classList.remove("giftcard-modal-open");
+				if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+			}
+
+			if (openBtn) openBtn.addEventListener("click", openGiftModal);
+			if (closeBtn) closeBtn.addEventListener("click", closeGiftModal);
+			if (backdrop) backdrop.addEventListener("click", closeGiftModal);
+			document.addEventListener("keydown", function (e) {
+				if (e.key === "Escape" && modal && !modal.hidden) closeGiftModal();
+			});
+			if (modal && modal.getAttribute("data-auto-open") === "1") openGiftModal();
 		})();
 	</script>
 {% endblock %}
