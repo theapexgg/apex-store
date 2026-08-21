@@ -7,54 +7,101 @@
 
 			<section class="store-hub">
 				<div class="store-hub__intro">
-					<p class="store-hub__eyebrow">Official Store</p>
-					<h1>Gear up for the fight</h1>
+					<p class="store-hub__eyebrow">Season 3 · Official Store</p>
+					<h1>Gear up for Season 3</h1>
 					<p class="store-hub__lead">
-						Ranks for Pantheon &amp; Colosseum, crate keys, and the battle pass — paid once, live on <span class="text--title">play.theapex.gg</span> in minutes.
+						Ranks, keys, and the pass for Teams &amp; Clash — paid once, live on <span class="text--title">play.theapex.gg</span> in minutes.
 					</p>
 				</div>
 
 				<div class="store-hub__destinations">
+					{% set hubIndex = 0 %}
 					{% for category in store.categories %}
-						{% set catName = category.name|lower %}
-						{% set hubImage = null %}
-						{% if 'crate' in catName or 'key' in catName %}
-							{% set hubImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/6b097523324770fda7e2f85e9dc7d148d555f56e.png" %}
-						{% elseif 'pass' in catName or 'progression' in catName %}
-							{% set hubImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/83cc8d9e04aa2b06d804ea73112edac34e5041df.png" %}
-						{% elseif 'rank' in catName %}
-							{% set hubImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/c82f13f4b6f977806bfc6dea196877b1dc09c607.PNG" %}
-						{% endif %}
-
 						{% if category.subcategories|length > 0 %}
-							<div class="store-hub__card store-hub__card--split store-hub__card--scope-realm{% if hubImage %} store-hub__card--art{% endif %}">
-								<a href="/category/{{ category.id }}" class="store-hub__cardMain cursorAura cursorAura--dim">
-									{% if hubImage %}
-										<img class="store-hub__cardArt unselectable" src="{{ hubImage }}" alt="" aria-hidden="true" />
+							{# Flatten parent categories — no realm chooser on the hub #}
+							{% for subcategory in category.subcategories %}
+								{% if subcategory.id != category.id %}
+									{% set hubIndex = hubIndex + 1 %}
+									{% set catName = subcategory.name|lower %}
+									{% set hubImage = null %}
+									{% set scope = 'network' %}
+									{% set scopeLabel = 'Network' %}
+									{% set hubBlurb = 'Browse packages' %}
+
+									{% if 'crate' in catName or 'key' in catName or 'warzone' in catName %}
+										{% set hubImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/6b097523324770fda7e2f85e9dc7d148d555f56e.png" %}
+										{% set hubBlurb = 'Keys for crates across the network' %}
+									{% elseif 'pass' in catName or 'progression' in catName or 'booster' in catName %}
+										{% set hubImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/83cc8d9e04aa2b06d804ea73112edac34e5041df.png" %}
+										{% set hubBlurb = 'Battle pass and season boosts' %}
+									{% elseif 'bundle' in catName %}
+										{% set hubImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/c82f13f4b6f977806bfc6dea196877b1dc09c607.PNG" %}
+										{% set scope = 'season' %}
+										{% set scopeLabel = 'Season 3' %}
+										{% set hubBlurb = 'Rank + pass packs that save' %}
+									{% elseif 'cosmetic' in catName or 'vault' in catName or 'tag' in catName %}
+										{% set hubImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/c82f13f4b6f977806bfc6dea196877b1dc09c607.PNG" %}
+										{% set hubBlurb = 'Rename, tags, vaults, and flair' %}
+									{% elseif 'gift' in catName %}
+										{% set hubBlurb = 'Credit for yourself or your team' %}
+									{% elseif 'rank' in catName or 'warrior' in catName or 'vanguard' in catName or 'serpent' in catName or 'immortal' in catName or 'pantheon' in catName or 'colosseum' in catName %}
+										{% set hubImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/c82f13f4b6f977806bfc6dea196877b1dc09c607.PNG" %}
+										{% set scope = 'season' %}
+										{% set scopeLabel = 'Season 3' %}
+										{% set hubBlurb = 'Permanent ranks for Teams & Clash' %}
 									{% endif %}
-									<span class="store-hub__cardIndex">0{{ loop.index }}</span>
-									<span class="scope-pill scope-pill--realm">Realms</span>
-									<h2>{{ category.name }}</h2>
-									<p>Choose your realm path</p>
-									<span class="store-hub__cardCta">Browse all</span>
-								</a>
-								<div class="store-hub__cardSubs">
-									{% for subcategory in category.subcategories %}
-										{% if subcategory.id != category.id %}
-											<a href="/category/{{ subcategory.id }}">{{ subcategory.name }}</a>
+
+									<a href="/category/{{ subcategory.id }}" class="store-hub__card store-hub__card--scope-{{ scope }}{% if hubImage %} store-hub__card--art{% endif %} cursorAura cursorAura--dim">
+										{% if hubImage %}
+											<img class="store-hub__cardArt unselectable" src="{{ hubImage }}" alt="" aria-hidden="true" />
 										{% endif %}
-									{% endfor %}
-								</div>
-							</div>
+										<span class="store-hub__cardIndex">{% if hubIndex < 10 %}0{% endif %}{{ hubIndex }}</span>
+										<span class="scope-pill scope-pill--{{ scope }}">{{ scopeLabel }}</span>
+										<h2>{{ subcategory.name }}</h2>
+										<p>{{ hubBlurb }}</p>
+										<span class="store-hub__cardCta">Shop</span>
+									</a>
+								{% endif %}
+							{% endfor %}
 						{% else %}
-							<a href="/category/{{ category.id }}" class="store-hub__card store-hub__card--scope-network{% if hubImage %} store-hub__card--art{% endif %} cursorAura cursorAura--dim">
+							{% set hubIndex = hubIndex + 1 %}
+							{% set catName = category.name|lower %}
+							{% set hubImage = null %}
+							{% set scope = 'network' %}
+							{% set scopeLabel = 'Network' %}
+							{% set hubBlurb = 'Browse packages' %}
+
+							{% if 'crate' in catName or 'key' in catName or 'warzone' in catName %}
+								{% set hubImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/6b097523324770fda7e2f85e9dc7d148d555f56e.png" %}
+								{% set hubBlurb = 'Keys for crates across the network' %}
+							{% elseif 'pass' in catName or 'progression' in catName or 'booster' in catName %}
+								{% set hubImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/83cc8d9e04aa2b06d804ea73112edac34e5041df.png" %}
+								{% set hubBlurb = 'Battle pass and season boosts' %}
+							{% elseif 'bundle' in catName %}
+								{% set hubImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/c82f13f4b6f977806bfc6dea196877b1dc09c607.PNG" %}
+								{% set scope = 'season' %}
+								{% set scopeLabel = 'Season 3' %}
+								{% set hubBlurb = 'Rank + pass packs that save' %}
+							{% elseif 'cosmetic' in catName or 'vault' in catName or 'tag' in catName %}
+								{% set hubImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/c82f13f4b6f977806bfc6dea196877b1dc09c607.PNG" %}
+								{% set hubBlurb = 'Rename, tags, vaults, and flair' %}
+							{% elseif 'gift' in catName %}
+								{% set hubBlurb = 'Credit for yourself or your team' %}
+							{% elseif 'rank' in catName %}
+								{% set hubImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/c82f13f4b6f977806bfc6dea196877b1dc09c607.PNG" %}
+								{% set scope = 'season' %}
+								{% set scopeLabel = 'Season 3' %}
+								{% set hubBlurb = 'Permanent ranks for Teams & Clash' %}
+							{% endif %}
+
+							<a href="/category/{{ category.id }}" class="store-hub__card store-hub__card--scope-{{ scope }}{% if hubImage %} store-hub__card--art{% endif %} cursorAura cursorAura--dim">
 								{% if hubImage %}
 									<img class="store-hub__cardArt unselectable" src="{{ hubImage }}" alt="" aria-hidden="true" />
 								{% endif %}
-								<span class="store-hub__cardIndex">0{{ loop.index }}</span>
-								<span class="scope-pill scope-pill--network">Network</span>
+								<span class="store-hub__cardIndex">{% if hubIndex < 10 %}0{% endif %}{{ hubIndex }}</span>
+								<span class="scope-pill scope-pill--{{ scope }}">{{ scopeLabel }}</span>
 								<h2>{{ category.name }}</h2>
-								<p>Browse packages</p>
+								<p>{{ hubBlurb }}</p>
 								<span class="store-hub__cardCta">Shop</span>
 							</a>
 						{% endif %}

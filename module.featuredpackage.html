@@ -3,21 +3,27 @@
     {% set scope = 'network' %}
     {% set scopeLabel = 'Network' %}
 
-    {% if 'pantheon' in pkgName %}
-        {% set scope = 'realm' %}
-        {% set scopeLabel = 'Pantheon' %}
-    {% elseif 'colosseum' in pkgName %}
-        {% set scope = 'realm' %}
-        {% set scopeLabel = 'Colosseum' %}
-    {% elseif 'rank' in pkgName %}
-        {% set scope = 'realm' %}
-        {% set scopeLabel = 'Realms' %}
+    {% if 'immortal' in pkgName %}
+        {% set scope = 'season' %}
+        {% set scopeLabel = 'Season 3' %}
     {% elseif 'pass' in pkgName or 'battle' in pkgName or 'progression' in pkgName %}
         {% set scope = 'network' %}
-        {% set scopeLabel = 'Network' %}
-    {% elseif 'crate' in pkgName or 'key' in pkgName %}
+        {% set scopeLabel = 'Pass' %}
+    {% elseif 'crate' in pkgName or 'key' in pkgName or 'warzone' in pkgName or 'spring' in pkgName %}
         {% set scope = 'network' %}
-        {% set scopeLabel = 'Network' %}
+        {% set scopeLabel = 'Keys' %}
+    {% elseif 'rename' in pkgName or 'stattrak' in pkgName or 'tag' in pkgName or 'vault' in pkgName or 'cosmetic' in pkgName %}
+        {% set scope = 'network' %}
+        {% set scopeLabel = 'Cosmetics' %}
+    {% elseif 'bundle' in pkgName or 'starter' in pkgName or 'gladiator' in pkgName or 'warlord' in pkgName or 'coil' in pkgName %}
+        {% set scope = 'season' %}
+        {% set scopeLabel = 'Season 3' %}
+    {% elseif 'rank' in pkgName or 'warrior' in pkgName or 'vanguard' in pkgName or 'serpent' in pkgName %}
+        {% set scope = 'season' %}
+        {% set scopeLabel = 'Season 3' %}
+    {% elseif pkgName == 'apex' or 'apex rank' in pkgName %}
+        {% set scope = 'season' %}
+        {% set scopeLabel = 'Season 3' %}
     {% endif %}
 
     <a href="javascript:void(0);" data-remote="/package/{{ module.package.id }}" class="module module--featured module--featured--scope-{{ scope }} toggle-modal cursorAura cursorAura--dim">

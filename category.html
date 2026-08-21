@@ -2,31 +2,32 @@
 
 {% block content %}
 	{% set catName = category.name|lower %}
-	{% set catEyebrow = "Category" %}
+	{% set catEyebrow = "Season 3" %}
 	{% set catLead = "Browse packages below — one-time purchases, delivered instantly to play.theapex.gg." %}
 	{% set catImage = null %}
 	{% set isParentWithSubs = category.subcategories|length > 0 %}
 
-	{% if 'pantheon' in catName %}
-		{% set catEyebrow = "Ranks · Realm" %}
-		{% set catLead = "Permanent upgrades for the Pantheon path — delivered instantly to play.theapex.gg." %}
-		{% set catImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/c82f13f4b6f977806bfc6dea196877b1dc09c607.PNG" %}
-	{% elseif 'colosseum' in catName %}
-		{% set catEyebrow = "Ranks · Realm" %}
-		{% set catLead = "Permanent upgrades for the Colosseum path — delivered instantly to play.theapex.gg." %}
-		{% set catImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/c82f13f4b6f977806bfc6dea196877b1dc09c607.PNG" %}
-	{% elseif 'rank' in catName %}
+	{% if 'rank' in catName %}
 		{% set catEyebrow = "Ranks" %}
-		{% set catLead = "Pick your realm, then choose a rank. One-time purchase, instant delivery to play.theapex.gg." %}
+		{% set catLead = "Permanent ranks for Teams & Clash — one-time purchase, instant delivery to play.theapex.gg." %}
 		{% set catImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/c82f13f4b6f977806bfc6dea196877b1dc09c607.PNG" %}
 	{% elseif 'crate' in catName or 'key' in catName %}
 		{% set catEyebrow = "Crate Keys" %}
 		{% set catLead = "Unlock cosmetics and rewards — grab keys and open fire. Instant delivery to play.theapex.gg." %}
 		{% set catImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/6b097523324770fda7e2f85e9dc7d148d555f56e.png" %}
-	{% elseif 'pass' in catName or 'progression' in catName %}
-		{% set catEyebrow = "Progression" %}
-		{% set catLead = "Battle pass boosts and progression packs — stay ahead all season. Instant delivery to play.theapex.gg." %}
+	{% elseif 'pass' in catName or 'progression' in catName or 'boost' in catName %}
+		{% set catEyebrow = "Pass & Boosters" %}
+		{% set catLead = "Battle pass and season boosts — stay ahead on the map. Instant delivery to play.theapex.gg." %}
 		{% set catImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/83cc8d9e04aa2b06d804ea73112edac34e5041df.png" %}
+	{% elseif 'bundle' in catName %}
+		{% set catEyebrow = "Bundles" %}
+		{% set catLead = "Rank and pass packs — better value than buying alone." %}
+	{% elseif 'cosmetic' in catName or 'vault' in catName %}
+		{% set catEyebrow = "Cosmetics" %}
+		{% set catLead = "Tags, rename, StatTrak, and vault space — looks without loadout skips." %}
+	{% elseif 'gift' in catName %}
+		{% set catEyebrow = "Gift Cards" %}
+		{% set catLead = "Store credit for friends and weekly prize winners." %}
 	{% endif %}
 
 	<div class="body body--hub">
@@ -41,25 +42,6 @@
 					<p class="store-hub__eyebrow">{{ catEyebrow }}</p>
 					<h1>{{ category.name }}</h1>
 					<p class="store-hub__lead">{{ catLead }}</p>
-
-					{# Realm pills only on child realm pages — not on the parent chooser #}
-					{% if not isParentWithSubs %}
-						{% for c in store.categories %}
-							{% if c.subcategories|length > 0 %}
-								{% for s in c.subcategories %}
-									{% if s.id == category.id %}
-										<nav class="category-hub__realms" aria-label="Realm paths">
-											{% for sub in c.subcategories %}
-												{% if sub.id != c.id %}
-													<a href="/category/{{ sub.id }}"{% if sub.id == category.id %} class="is-active"{% endif %}>{{ sub.name }}</a>
-												{% endif %}
-											{% endfor %}
-										</nav>
-									{% endif %}
-								{% endfor %}
-							{% endif %}
-						{% endfor %}
-					{% endif %}
 				</div>
 
 				{% if category.description %}
@@ -71,37 +53,38 @@
 				</details>
 				{% endif %}
 
-				{# Parent category (e.g. RANKS) = realm chooser, not a shop grid #}
 				{% if isParentWithSubs %}
 					<div class="category-hub__chooser">
-						<p class="category-hub__chooserLabel">Choose your realm</p>
+						<p class="category-hub__chooserLabel">Browse</p>
 						<div class="category-hub__chooserGrid">
 							{% for sub in category.subcategories %}
 								{% if sub.id != category.id %}
 									{% set subName = sub.name|lower %}
 									{% set subImage = null %}
-									{% if 'pantheon' in subName or 'colosseum' in subName or 'rank' in subName %}
+									{% set subLead = "Browse packages" %}
+									{% if 'rank' in subName or 'warrior' in subName or 'vanguard' in subName or 'serpent' in subName or 'apex' in subName or 'immortal' in subName or 'pantheon' in subName or 'colosseum' in subName %}
 										{% set subImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/c82f13f4b6f977806bfc6dea196877b1dc09c607.PNG" %}
+										{% set subLead = "Permanent ranks" %}
 									{% elseif 'crate' in subName or 'key' in subName %}
 										{% set subImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/6b097523324770fda7e2f85e9dc7d148d555f56e.png" %}
+										{% set subLead = "Crate keys" %}
 									{% elseif 'pass' in subName or 'progression' in subName %}
 										{% set subImage = "https://dunb17ur4ymx4.cloudfront.net/packages/images/83cc8d9e04aa2b06d804ea73112edac34e5041df.png" %}
+										{% set subLead = "Pass & boosts" %}
+									{% elseif 'bundle' in subName %}
+										{% set subLead = "Value packs" %}
+									{% elseif 'cosmetic' in subName or 'vault' in subName %}
+										{% set subLead = "Looks & vaults" %}
 									{% endif %}
 									<a href="/category/{{ sub.id }}" class="category-hub__chooserCard{% if subImage %} category-hub__chooserCard--art{% endif %} cursorAura cursorAura--dim">
 										{% if subImage %}
 											<img class="category-hub__chooserArt unselectable" src="{{ subImage }}" alt="" width="84" height="84" decoding="async" aria-hidden="true" />
 										{% endif %}
 										<span class="store-hub__cardIndex">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
-										<span class="scope-pill scope-pill--realm">Realm</span>
+										<span class="scope-pill scope-pill--season">Season 3</span>
 										<h2>{{ sub.name }}</h2>
-										{% if 'pantheon' in subName %}
-											<p>Ranks for the Pantheon path</p>
-										{% elseif 'colosseum' in subName %}
-											<p>Ranks for the Colosseum path</p>
-										{% else %}
-											<p>Browse this realm</p>
-										{% endif %}
-										<span class="store-hub__cardCta">Enter realm</span>
+										<p>{{ subLead }}</p>
+										<span class="store-hub__cardCta">Shop</span>
 									</a>
 								{% endif %}
 							{% endfor %}

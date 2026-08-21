@@ -68,18 +68,312 @@
         <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous">
         <style>{{ store.css|raw }}</{{ 'style' }}>
-        {# Critical layout — must not depend on truncated theme.css #}
+        {# Clip Frame surfaces — live in template because Tebex truncates late theme.css #}
+        <style id="apex-clip-frame">
+            :root {
+                --cf-inset: rgba(201, 154, 63, 0.34);
+                --cf-inset-hot: rgba(244, 207, 120, 0.55);
+                --cf-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+                --cf-shadow-hot: 0 0 28px rgba(244, 207, 120, 0.12), 0 18px 40px rgba(0, 0, 0, 0.5);
+            }
+            .store-hub__card,
+            .store-hub__cardMain,
+            .store-hub__card--split,
+            .module--featured,
+            a.module--featured,
+            .category-hub__chooserCard,
+            .package,
+            .panel,
+            .store-hub__support {
+                border: 0 !important;
+                background: #0b0906 !important;
+                position: relative !important;
+                overflow: visible !important;
+                clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px) !important;
+                box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42) !important;
+            }
+            .store-hub__card--scope-network,
+            .store-hub__card--scope-realm,
+            .module--featured--scope-realm,
+            a.module--featured--scope-realm,
+            .module--featured--scope-network,
+            a.module--featured--scope-network {
+                background: #0b0906 !important;
+                box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42) !important;
+            }
+            .store-hub__card:hover,
+            .store-hub__cardMain:hover,
+            .module--featured:hover,
+            a.module--featured:hover,
+            .category-hub__chooserCard:hover,
+            .package:hover {
+                transform: translateY(-2px);
+                box-shadow:
+                    0 0 28px rgba(244, 207, 120, 0.12),
+                    0 18px 40px rgba(0, 0, 0, 0.5) !important;
+            }
+            .store-hub__card--split:hover {
+                transform: none !important;
+                box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42) !important;
+            }
+            .store-hub__card--split .store-hub__cardMain {
+                background: transparent !important;
+                box-shadow: none !important;
+                clip-path: none !important;
+                border: 0 !important;
+                overflow: visible !important;
+            }
+            .package.cursorAura,
+            .module--featured.cursorAura,
+            a.module--featured.cursorAura,
+            .store-hub__card.cursorAura,
+            .store-hub__cardMain.cursorAura,
+            .category-hub__chooserCard.cursorAura {
+                overflow: visible !important;
+            }
+            .package::before,
+            .module:not(.module--giftcard):not(.giftcard-check)::before,
+            .module--featured::before,
+            a.module--featured::before,
+            .store-hub__card::before,
+            .store-hub__cardMain::before,
+            .store-hub__card--split::before,
+            .store-hub__support::before,
+            .category-hub__chooserCard::before,
+            .panel::before {
+                content: "" !important;
+                position: absolute !important;
+                inset: 0 !important;
+                pointer-events: none !important;
+                z-index: 4 !important;
+                clip-path: inherit !important;
+                box-shadow: inset 0 0 0 1.5px rgba(201, 154, 63, 0.34) !important;
+            }
+            .module.module--giftcard,
+            .module.giftcard-check,
+            .module--giftcard,
+            .giftcard-check {
+                clip-path: none !important;
+                -webkit-clip-path: none !important;
+                box-shadow: none !important;
+                background: transparent !important;
+                overflow: visible !important;
+            }
+            .module--giftcard::before,
+            .giftcard-check::before,
+            .module.module--giftcard::before,
+            .module.giftcard-check::before,
+            .store-hub__giftcard .module::before {
+                content: none !important;
+                display: none !important;
+                box-shadow: none !important;
+            }
+            .package:hover::before,
+            .module--featured:hover::before,
+            a.module--featured:hover::before,
+            .store-hub__card:hover::before,
+            .store-hub__cardMain:hover::before,
+            .category-hub__chooserCard:hover::before {
+                box-shadow: inset 0 0 0 1.5px rgba(244, 207, 120, 0.55) !important;
+            }
+            .store-hub__card--split:hover::before {
+                box-shadow: inset 0 0 0 1.5px rgba(201, 154, 63, 0.34) !important;
+            }
+            .store-hub__card--split .store-hub__cardMain::before {
+                content: none !important;
+                display: none !important;
+            }
+            .scope-pill {
+                border: 0 !important;
+                clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px) !important;
+            }
+            .scope-pill--realm {
+                color: #e8b060 !important;
+                background: rgba(144, 64, 0, 0.18) !important;
+                box-shadow: inset 0 0 0 1.5px rgba(160, 80, 0, 0.5) !important;
+            }
+            .scope-pill--network {
+                color: #fce680 !important;
+                background: rgba(252, 230, 128, 0.08) !important;
+                box-shadow: inset 0 0 0 1.5px rgba(252, 230, 128, 0.45) !important;
+            }
+            .btn--primary,
+            .basket__total .btn.btn--primary {
+                color: #f4cf78 !important;
+                background: #0b0906 !important;
+                border: 0 !important;
+                box-shadow:
+                    inset 0 0 0 1.5px rgba(244, 207, 120, 0.48),
+                    0 10px 28px rgba(0, 0, 0, 0.35) !important;
+            }
+            .btn--primary:hover,
+            .basket__total .btn.btn--primary:hover {
+                color: #fff8e6 !important;
+                background: rgba(201, 154, 63, 0.1) !important;
+                box-shadow:
+                    inset 0 0 0 1.5px #f4cf78,
+                    0 0 28px rgba(244, 207, 120, 0.16) !important;
+            }
+            /* Checkout / basket review — Clip Frame (survives theme.css truncation) */
+            .body--checkout .panel__footer,
+            .panel__footer {
+                background: transparent !important;
+                border-top: 1px solid rgba(201, 154, 63, 0.22) !important;
+            }
+            .panel__heading--coupons,
+            .coupons,
+            .redeemed {
+                background: transparent !important;
+            }
+            .coupons input,
+            .coupon,
+            .review__empty,
+            .checkout__card {
+                border: 0 !important;
+                background: #0b0906 !important;
+                clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px) !important;
+                box-shadow: inset 0 0 0 1.5px rgba(201, 154, 63, 0.34) !important;
+            }
+            .checkout__card {
+                clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px) !important;
+                box-shadow:
+                    inset 0 0 0 1.5px rgba(201, 154, 63, 0.34),
+                    0 14px 36px rgba(0, 0, 0, 0.42) !important;
+            }
+            .coupons input:focus {
+                outline: none !important;
+                box-shadow: inset 0 0 0 1.5px rgba(244, 207, 120, 0.55) !important;
+            }
+            .basket {
+                background: #0b0906 !important;
+                border-left: 0 !important;
+                box-shadow: inset 1px 0 0 0 rgba(201, 154, 63, 0.28) !important;
+            }
+            .basket__cart {
+                border: 0 !important;
+                background: #0b0906 !important;
+                clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px) !important;
+                box-shadow:
+                    inset 0 0 0 1.5px rgba(201, 154, 63, 0.34),
+                    0 14px 36px rgba(0, 0, 0, 0.42) !important;
+            }
+            /* Package modal — conversion surface (must survive theme.css truncation) */
+            .modalWrapper {
+                border: 0 !important;
+                background: #0b0906 !important;
+                clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px) !important;
+                box-shadow:
+                    inset 0 0 0 1.5px rgba(244, 207, 120, 0.42),
+                    0 32px 80px rgba(0, 0, 0, 0.78) !important;
+                overflow: hidden !important;
+            }
+            .modal__header {
+                display: flex !important;
+                justify-content: space-between !important;
+                align-items: flex-start !important;
+                gap: 1rem !important;
+                padding: 1.35rem 1.35rem 1.2rem !important;
+                border-bottom: 1px solid rgba(201, 154, 63, 0.22) !important;
+                background:
+                    linear-gradient(180deg, rgba(201, 154, 63, 0.07), transparent 70%),
+                    #0b0906 !important;
+            }
+            .modal__headerMain {
+                display: flex !important;
+                align-items: center !important;
+                gap: 1rem !important;
+                min-width: 0 !important;
+                flex: 1 !important;
+            }
+            .modal__art {
+                flex: none !important;
+                width: 4.25rem !important;
+                height: 4.25rem !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                background: rgba(0, 0, 0, 0.45) !important;
+                clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px) !important;
+                box-shadow: inset 0 0 0 1.5px rgba(201, 154, 63, 0.34) !important;
+            }
+            .modal__art img {
+                max-width: 3.35rem !important;
+                max-height: 3.35rem !important;
+                object-fit: contain !important;
+            }
+            .modal__eyebrow {
+                margin: 0 0 0.35rem !important;
+                font-size: 0.68rem !important;
+                font-weight: 600 !important;
+                letter-spacing: 0.16em !important;
+                text-transform: uppercase !important;
+                color: #c99a3f !important;
+            }
+            .modal__header h2 {
+                margin: 0 !important;
+                font-size: clamp(1.55rem, 2.6vw, 2rem) !important;
+                letter-spacing: 0.05em !important;
+                line-height: 1.05 !important;
+                text-transform: uppercase !important;
+                background: linear-gradient(180deg, #f7e2a4, #f4cf78 42%, #c99a3f 78%, #5e461d) !important;
+                -webkit-background-clip: text !important;
+                background-clip: text !important;
+                color: transparent !important;
+            }
+            .modal__headerMeta {
+                margin: 0.45rem 0 0 !important;
+                font-size: 0.78rem !important;
+                color: #84806f !important;
+            }
+            .modal__close {
+                flex: none !important;
+                width: 2.35rem !important;
+                height: 2.35rem !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                border: 0 !important;
+                background: rgba(0, 0, 0, 0.4) !important;
+                color: #84806f !important;
+                clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px) !important;
+                box-shadow: inset 0 0 0 1.5px rgba(201, 154, 63, 0.34) !important;
+                cursor: pointer !important;
+            }
+            .modal__close:hover {
+                color: #f4cf78 !important;
+                box-shadow: inset 0 0 0 1.5px rgba(244, 207, 120, 0.55) !important;
+            }
+            .modal__footer {
+                background: transparent !important;
+                border-top: 1px solid rgba(201, 154, 63, 0.22) !important;
+            }
+            .modal__footer h3 {
+                color: #f4cf78 !important;
+                background: none !important;
+                -webkit-background-clip: unset !important;
+                background-clip: unset !important;
+                font-size: clamp(1.45rem, 2.4vw, 1.85rem) !important;
+            }
+        </{{ 'style' }}>
+        {# Critical layout â€” must not depend on truncated theme.css #}
         <style id="apex-layout-fix">
             .body--hub,
+            .body--login,
             .body:not(.body--checkout):not(:has(.sidebar)) {
                 grid-template-columns: 1fr !important;
+            }
+            .body.body--login {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                width: 100% !important;
             }
             .body > .content:only-child {
                 grid-column: 1 / -1 !important;
                 width: 100% !important;
                 max-width: 100% !important;
             }
-            /* Gift card: homepage hub slot only — hide on categories / sidebars */
+            /* Gift card: homepage hub slot only â€” hide on categories / sidebars */
             .module--giftcard,
             .giftcard-check,
             .module:has(input[name="card_number"]) {
@@ -92,10 +386,18 @@
                 background: transparent !important;
                 border: 0 !important;
                 box-shadow: none !important;
+                clip-path: none !important;
                 width: fit-content !important;
                 max-width: 100% !important;
                 margin: 0 !important;
                 padding: 0 !important;
+                overflow: visible !important;
+            }
+            .module--giftcard::before,
+            .giftcard-check::before,
+            .store-hub__giftcard .module::before {
+                content: none !important;
+                display: none !important;
             }
             .store-hub__giftcard .module__heading {
                 display: none !important;
@@ -161,7 +463,7 @@
                 margin-top: auto !important;
             }
         </{{ 'style' }}>
-        {# Compact cart CTA — keep in template; late theme.css often truncated by Tebex #}
+        {# Compact cart CTA â€” keep in template; late theme.css often truncated by Tebex #}
         <style id="apex-cart-cta">
             .site-hdr-nav-tools {
                 margin-left: auto;
@@ -175,25 +477,26 @@
                 min-width: 0;
                 margin: 0;
                 padding: 0.48rem 0.9rem;
-                border: 1px solid rgba(201, 154, 63, 0.45);
+                border: 0;
                 border-radius: 0;
-                background: rgba(201, 154, 63, 0.06);
+                background: #0b0906;
                 color: var(--color-gold-bright, #f4cf78);
                 font-family: var(--font-body, inherit);
-                font-size: 0.72rem;
+                font-size: 0.9rem;
                 font-weight: 600;
-                letter-spacing: 0.12em;
+                letter-spacing: 0.08em;
                 text-transform: uppercase;
-                line-height: 1;
+                line-height: 1.2;
                 clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+                box-shadow: inset 0 0 0 1.5px rgba(201, 154, 63, 0.34);
                 cursor: pointer;
-                transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+                transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
             }
             .header__cart:hover {
-                color: var(--color-title, #fff8e6);
-                border-color: var(--color-gold-deep, #c99a3f);
-                background: rgba(201, 154, 63, 0.14);
-                box-shadow: none;
+                color: #fff8e6;
+                background: rgba(201, 154, 63, 0.1);
+                box-shadow: inset 0 0 0 1.5px rgba(244, 207, 120, 0.55);
+                transform: translateY(-1px);
             }
             .header__cart.cursorAura::after,
             .header__cart .cart__info,
@@ -201,7 +504,7 @@
                 display: none !important;
             }
             .header__cart i {
-                font-size: 0.75rem;
+                font-size: 0.85rem;
                 margin: 0;
                 color: inherit;
                 opacity: 0.9;
@@ -225,29 +528,35 @@
                 height: 1.15rem;
                 padding: 0 0.28rem;
                 margin-left: 0.1rem;
-                border: 1px solid rgba(23, 17, 4, 0.2);
-                background: rgba(23, 17, 4, 0.18);
+                border: 0;
+                box-shadow: inset 0 0 0 1.5px rgba(244, 207, 120, 0.4);
+                background: rgba(0, 0, 0, 0.35);
                 color: inherit;
-                font-size: 0.65rem;
+                font-size: 0.75rem;
                 font-weight: 700;
                 letter-spacing: 0.04em;
-                line-height: 1;
+                line-height: 1.2;
             }
             .header__cart--filled {
-                border-color: var(--color-gold-bright, #f4cf78);
-                background: linear-gradient(180deg, var(--color-gold-bright, #f4cf78), var(--color-gold, #c99a3f));
-                color: #171104;
+                border: 0;
+                background: #0b0906;
+                color: #f4cf78;
+                box-shadow:
+                    inset 0 0 0 1.5px rgba(244, 207, 120, 0.5),
+                    0 10px 24px rgba(0, 0, 0, 0.35);
             }
             .header__cart--filled:hover {
-                border-color: #f7e2a4;
-                background: linear-gradient(180deg, #f7e2a4, var(--color-gold-bright, #f4cf78));
-                color: #171104;
-                box-shadow: 0 0 22px rgba(244, 207, 120, 0.22);
+                color: #fff8e6;
+                background: rgba(201, 154, 63, 0.1);
+                box-shadow:
+                    inset 0 0 0 1.5px #f4cf78,
+                    0 0 22px rgba(244, 207, 120, 0.16);
             }
             .header__cart--filled .header__cart-count {
-                border-color: rgba(23, 17, 4, 0.22);
-                background: rgba(23, 17, 4, 0.16);
-                color: #171104;
+                border: 0;
+                box-shadow: inset 0 0 0 1.5px rgba(244, 207, 120, 0.45);
+                background: rgba(0, 0, 0, 0.4);
+                color: #f4cf78;
             }
             .header__cart h2,
             .header__cart p {
@@ -261,7 +570,7 @@
                 }
             }
         </{{ 'style' }}>
-        {# Logo float + shine must live in the template — late theme.css rules often get truncated by Tebex #}
+        {# Logo float + shine must live in the template â€” late theme.css rules often get truncated by Tebex #}
         <style id="apex-logo-motion">
             @keyframes apexLogoFloat {
                 0%, 100% { transform: translate3d(0, 0, 0); }
@@ -359,7 +668,7 @@
                 }
             }
         </{{ 'style' }}>
-        {# Header bg fade — keep in template so Tebex truncation can't drop it #}
+        {# Header bg fade â€” keep in template so Tebex truncation can't drop it #}
         <style id="apex-header-bg-fade">
             img.site-hdr-bg {
                 position: absolute !important;
@@ -429,6 +738,239 @@
                 .nav > .dropdown > ul.apex-nav-menu.dropdownMenu--open,
                 .nav > .dropdown.dropdown--open > ul.dropdownMenu {
                     display: block !important;
+                }
+            }
+        </{{ 'style' }}>
+        {# Login UI — must live in template; late theme.css is truncated by Tebex #}
+        <style id="apex-login">
+            @keyframes apexLoginIn {
+                from { opacity: 0; transform: translateY(10px) scale(0.98); }
+                to { opacity: 1; transform: translateY(0) scale(1); }
+            }
+            .body--login {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                grid-template-columns: 1fr !important;
+                min-height: min(68vh, 34rem) !important;
+                margin: var(--spacing-m, 2.15rem) 0 !important;
+                width: 100% !important;
+            }
+            .body--login > .content,
+            .body--login .content {
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                float: none !important;
+                padding: 0 !important;
+            }
+            .login-card {
+                width: min(26rem, 100%) !important;
+                max-width: 100% !important;
+                margin: 0 auto !important;
+                padding: 1.75rem 1.55rem 1.55rem !important;
+                background: #0b0906 !important;
+                background: var(--color-black-700, #0b0906) !important;
+                border: 0 !important;
+                border-radius: 0 !important;
+                clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px) !important;
+                box-shadow:
+                    inset 0 0 0 1.5px rgba(244, 207, 120, 0.55),
+                    0 28px 64px rgba(0, 0, 0, 0.65) !important;
+                text-align: left !important;
+                animation: apexLoginIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            .login-card__eyebrow {
+                margin: 0 0 0.45rem !important;
+                font-family: var(--font-family-title, 'Oswald', sans-serif) !important;
+                font-size: 0.7rem !important;
+                font-weight: 600 !important;
+                letter-spacing: 0.16em !important;
+                text-transform: uppercase !important;
+                color: var(--color-gold, #c99a3f) !important;
+            }
+            .login-card__title {
+                margin: 0 0 0.55rem !important;
+                font-family: var(--font-family-display, 'Bebas Neue', 'Oswald', sans-serif) !important;
+                font-size: clamp(1.55rem, 2.4vw, 1.9rem) !important;
+                font-weight: 400 !important;
+                letter-spacing: 0.06em !important;
+                line-height: 1.05 !important;
+                text-transform: uppercase !important;
+                color: var(--color-title, #eae4d6) !important;
+            }
+            .login-card__lead {
+                margin: 0 0 1.25rem !important;
+                font-size: 0.9rem !important;
+                line-height: 1.55 !important;
+                color: var(--color-text, #84806f) !important;
+            }
+            .login-card__label {
+                position: absolute !important;
+                width: 1px !important;
+                height: 1px !important;
+                padding: 0 !important;
+                margin: -1px !important;
+                overflow: hidden !important;
+                clip: rect(0, 0, 0, 0) !important;
+                white-space: nowrap !important;
+                border: 0 !important;
+            }
+            .login-card__form {
+                margin: 0 !important;
+            }
+            .login-card__row,
+            .login-card .username,
+            .login-card__row.username {
+                display: flex !important;
+                align-items: stretch !important;
+                grid-template-columns: none !important;
+                gap: 0 !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: 0 !important;
+                background: rgba(0, 0, 0, 0.45) !important;
+                box-shadow: inset 0 0 0 1.5px rgba(201, 154, 63, 0.34) !important;
+                overflow: hidden !important;
+                text-align: left !important;
+            }
+            .login-card__row input[name="ign"],
+            .login-card .username input[name="ign"],
+            .login-card input.input--900[name="ign"] {
+                flex: 1 1 auto !important;
+                min-width: 0 !important;
+                width: auto !important;
+                max-width: none !important;
+                height: auto !important;
+                min-height: 3.15rem !important;
+                margin: 0 !important;
+                padding: 0.85rem 1rem !important;
+                border: 0 !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                clip-path: none !important;
+                font-family: var(--font-family-title, 'Oswald', sans-serif) !important;
+                font-size: 1rem !important;
+                letter-spacing: 0.04em !important;
+                color: var(--color-title, #eae4d6) !important;
+            }
+            .login-card__row input[name="ign"]::placeholder,
+            .login-card .username input[name="ign"]::placeholder {
+                color: rgba(132, 128, 111, 0.85) !important;
+                opacity: 1 !important;
+            }
+            .login-card__row .btn,
+            .login-card .username .btn,
+            .login-card__row button[type="submit"] {
+                flex: 0 0 auto !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                width: auto !important;
+                min-width: 5.75rem !important;
+                min-height: 3.15rem !important;
+                margin: 0 !important;
+                padding: 0 1.15rem !important;
+                border: 0 !important;
+                border-radius: 0 !important;
+                clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px) !important;
+                background: #0b0906 !important;
+                color: #f4cf78 !important;
+                box-shadow:
+                    inset 0 0 0 1.5px rgba(244, 207, 120, 0.48),
+                    0 10px 24px rgba(0, 0, 0, 0.35) !important;
+                font-family: var(--font-family-title, 'Oswald', sans-serif) !important;
+                font-size: 0.82rem !important;
+                font-weight: 600 !important;
+                letter-spacing: 0.1em !important;
+                text-transform: uppercase !important;
+                cursor: pointer !important;
+            }
+            .login-card__row .btn:hover,
+            .login-card .username .btn:hover,
+            .login-card__row button[type="submit"]:hover {
+                background: rgba(201, 154, 63, 0.1) !important;
+                color: #fff8e6 !important;
+                box-shadow:
+                    inset 0 0 0 1.5px #f4cf78,
+                    0 0 22px rgba(244, 207, 120, 0.16) !important;
+            }
+            html.login-modal-open {
+                overflow: hidden !important;
+            }
+            .login-modal {
+                position: fixed !important;
+                inset: 0 !important;
+                z-index: 1200 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                padding: 1.25rem !important;
+            }
+            .login-modal[hidden] {
+                display: none !important;
+            }
+            .login-modal__backdrop {
+                position: absolute !important;
+                inset: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: 0 !important;
+                background: rgba(2, 2, 1, 0.78) !important;
+                cursor: pointer !important;
+            }
+            .login-modal__dialog {
+                position: relative !important;
+                z-index: 1 !important;
+                width: min(26rem, 100%) !important;
+                animation: apexLoginIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            .login-modal__dialog .login-card {
+                width: 100% !important;
+                position: relative !important;
+            }
+            .login-modal__close {
+                position: absolute !important;
+                top: 0.85rem !important;
+                right: 0.85rem !important;
+                width: 2.25rem !important;
+                height: 2.25rem !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: 0 !important;
+                clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px) !important;
+                background: rgba(0, 0, 0, 0.35) !important;
+                box-shadow: inset 0 0 0 1.5px rgba(201, 154, 63, 0.34) !important;
+                color: var(--color-text, #84806f) !important;
+                cursor: pointer !important;
+                z-index: 2 !important;
+                transition: color 0.15s ease, box-shadow 0.15s ease;
+            }
+            .login-modal__close:hover {
+                color: var(--color-gold-bright, #f4cf78) !important;
+                box-shadow: inset 0 0 0 1.5px rgba(244, 207, 120, 0.55) !important;
+            }
+            .login-modal .login-card__title {
+                padding-right: 2.25rem !important;
+            }
+            @media only screen and (max-width: 800px) {
+                .login-card__row,
+                .login-card .username,
+                .login-card__row.username {
+                    flex-direction: column !important;
+                }
+                .login-card__row .btn,
+                .login-card .username .btn,
+                .login-card__row button[type="submit"] {
+                    width: 100% !important;
+                    min-width: 0 !important;
                 }
             }
         </{{ 'style' }}>
@@ -542,7 +1084,14 @@
                             <button
                                 class="header__cart{% if basket.username %} header__cart--logged{% if basket.packages|length > 0 %} header__cart--filled{% endif %}{% endif %}"
                                 type="button"
-                                {% if basket.username %}onclick="manageMenu('open', 'basket')"{% else %}onclick="window.location.pathname = 'login'"{% endif %}
+                                {% if basket.username %}
+                                    onclick="manageMenu('open', 'basket')"
+                                {% else %}
+                                    id="headerLoginBtn"
+                                    aria-haspopup="dialog"
+                                    aria-controls="loginModal"
+                                    onclick="openLoginModal()"
+                                {% endif %}
                             >
                                 {% if basket.username and game == "minecraft" %}
                                     <img class="header__cart-avatar unselectable" src="https://mc-heads.net/avatar/{{ basket.uuid }}/40" width="20" height="20" alt="" />
@@ -616,6 +1165,40 @@
                 <a href="/checkout/basket" class="btn btn--primary cursorAura">Checkout</a>
             </div>
         </div>
+
+        {% if not basket.username %}
+        <!-- LOGIN MODAL -->
+        <div class="login-modal" id="loginModal" hidden>
+            <button type="button" class="login-modal__backdrop" id="loginBackdrop" aria-label="Close" tabindex="-1"></button>
+            <div class="login-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+                <button type="button" class="login-modal__close" id="loginClose" aria-label="Close">
+                    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2.1 1.2 7 6.1l4.9-4.9.9.9L7.9 7l4.9 4.9-.9.9L7 7.9l-4.9 4.9-.9-.9L6.1 7 1.2 2.1z"/></svg>
+                </button>
+                <div class="login-card">
+                    <p class="login-card__eyebrow">Minecraft</p>
+                    <h2 class="login-card__title" id="loginModalTitle">Enter your username</h2>
+                    <p class="login-card__lead">Ranks and packages deliver to this IGN on <span class="text--title">play.theapex.gg</span>.</p>
+                    <form method="post" action="/login" class="login-card__form" autocomplete="on">
+                        <label class="login-card__label" for="apexLoginIgn">Username</label>
+                        <div class="login-card__row username">
+                            <input
+                                id="apexLoginIgn"
+                                type="text"
+                                name="ign"
+                                class="input--900"
+                                placeholder="Enter your username"
+                                autocomplete="username"
+                                maxlength="16"
+                                spellcheck="false"
+                                required
+                            />
+                            <button class="btn btn--primary cursorAura" type="submit">Login</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endif %}
         
         
         <!-- WEBSITE MAIN CONTENT -->
@@ -879,7 +1462,7 @@
                     if (e.key === "Escape") closeAllDropdowns();
                 });
 
-                /* Desktop: open on hover — menu stays position:absolute under the tab */
+                /* Desktop: open on hover â€” menu stays position:absolute under the tab */
                 if (window.matchMedia("(min-width: 801px)").matches) {
                     document.querySelectorAll(".nav > .dropdown").forEach(function (dropdown) {
                         var timer;
@@ -903,6 +1486,56 @@
                         });
                     });
                 }
+            })();
+        </script>
+        <script>
+            (function () {
+                var modal = document.getElementById("loginModal");
+                var pageInput = document.getElementById("apexLoginIgnPage");
+
+                function focusLoginField(el) {
+                    if (!el) return;
+                    setTimeout(function () { el.focus(); }, 30);
+                }
+
+                if (!modal) {
+                    window.openLoginModal = function () {
+                        if (pageInput) {
+                            focusLoginField(pageInput);
+                            return;
+                        }
+                        window.location.pathname = "/login";
+                    };
+                    return;
+                }
+
+                var input = document.getElementById("apexLoginIgn");
+                var closeBtn = document.getElementById("loginClose");
+                var backdrop = document.getElementById("loginBackdrop");
+
+                function openLoginModal() {
+                    /* Already on /login — focus the page form instead of stacking a modal */
+                    if (pageInput || /\/login\/?$/i.test(window.location.pathname)) {
+                        focusLoginField(pageInput || input);
+                        return;
+                    }
+                    modal.hidden = false;
+                    document.documentElement.classList.add("login-modal-open");
+                    focusLoginField(input);
+                }
+                function closeLoginModal() {
+                    modal.hidden = true;
+                    document.documentElement.classList.remove("login-modal-open");
+                }
+
+                window.openLoginModal = openLoginModal;
+                window.closeLoginModal = closeLoginModal;
+
+                if (closeBtn) closeBtn.addEventListener("click", closeLoginModal);
+                if (backdrop) backdrop.addEventListener("click", closeLoginModal);
+                document.addEventListener("keydown", function (e) {
+                    if (e.key === "Escape" && modal && !modal.hidden) closeLoginModal();
+                });
             })();
         </script>
         

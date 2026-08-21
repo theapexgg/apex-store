@@ -1,8 +1,42 @@
 <div class="modalWrapper">
     <div class="modal__header">
-        <h2>{{package.name}}</h2>
-        <button type="button" data-dismiss="modal" aria-hidden="true" class="iconBoxed iconBoxed--rounded btn--dark cursorAura cursorAura--dim">
-            <i class="fas fa-times"></i>
+        <div class="modal__headerMain">
+            {% if package.image.url %}
+                <div class="modal__art" aria-hidden="true">
+                    <img src="{{ package.image.url }}" alt="" class="unselectable" />
+                </div>
+            {% endif %}
+            <div class="modal__headerCopy">
+                {% set pkgName = package.name|lower %}
+                {% set modalEyebrow = 'Season 3' %}
+                {% if 'immortal' in pkgName %}
+                    {% set modalEyebrow = 'Prestige' %}
+                {% elseif 'rank' in pkgName or 'warrior' in pkgName or 'vanguard' in pkgName or 'serpent' in pkgName %}
+                    {% set modalEyebrow = 'Ranks' %}
+                {% elseif 'apex' in pkgName and 'key' not in pkgName and 'pass' not in pkgName and 'battle' not in pkgName %}
+                    {% set modalEyebrow = 'Ranks' %}
+                {% elseif 'pass' in pkgName or 'battle' in pkgName or 'progression' in pkgName %}
+                    {% set modalEyebrow = 'Pass' %}
+                {% elseif 'starter' in pkgName or 'gladiator' in pkgName or 'bundle' in pkgName or 'coil' in pkgName or 'warlord' in pkgName or 'dominion' in pkgName %}
+                    {% set modalEyebrow = 'Bundles' %}
+                {% elseif 'crate' in pkgName or 'key' in pkgName %}
+                    {% set modalEyebrow = 'Crate Keys' %}
+                {% elseif 'rename' in pkgName or 'stattrak' in pkgName or 'tag' in pkgName or 'vault' in pkgName or 'cosmetic' in pkgName %}
+                    {% set modalEyebrow = 'Cosmetics' %}
+                {% endif %}
+                <p class="modal__eyebrow">{{ modalEyebrow }}</p>
+                <h2>{{ package.name }}</h2>
+                {% if package.price == 0.00 %}
+                    <p class="modal__headerMeta">Free · Instant delivery to play.theapex.gg</p>
+                {% elseif not package.customPrice %}
+                    <p class="modal__headerMeta">{{ package.price|money }} {{ basket.currency }} · Instant delivery</p>
+                {% else %}
+                    <p class="modal__headerMeta">Name your price · Instant delivery</p>
+                {% endif %}
+            </div>
+        </div>
+        <button type="button" data-dismiss="modal" aria-label="Close" class="modal__close cursorAura cursorAura--dim">
+            <i class="fas fa-times" aria-hidden="true"></i>
         </button>
     </div>
     {% if package.description|raw %}
@@ -26,7 +60,7 @@
     const collapsibles = document.querySelectorAll(".collapsible");
     collapsibleBtns.forEach(element => element.addEventListener("click", () => {
         let collapsible = [...collapsibles].find(i => i.dataset.collapsible == element.dataset.collapse);
-        console.log(collapsible);
+        if (!collapsible) return;
         collapsible.classList.toggle("collapsible--open");
     }));
 </script>
